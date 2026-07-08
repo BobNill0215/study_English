@@ -1,0 +1,3527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语初学者学习</title>
+<style>
+/* ===== CSS Variables & Theme ===== */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-hover: #f0f4ff;
+  --text: #2d3436;
+  --text-secondary: #636e72;
+  --primary: #6c5ce7;
+  --primary-light: #a29bfe;
+  --primary-bg: #e8e5ff;
+  --accent: #00b894;
+  --accent-bg: #d4f5e8;
+  --orange: #fdcb6e;
+  --orange-bg: #fff3d6;
+  --red: #ff7675;
+  --red-bg: #ffe0e0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(.4,0,.2,1);
+  --nav-height: 64px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --surface-hover: #1e2d50;
+  --text: #e8e8e8;
+  --text-secondary: #a0a0b0;
+  --primary: #a29bfe;
+  --primary-light: #6c5ce7;
+  --primary-bg: #2a2550;
+  --accent: #55efc4;
+  --accent-bg: #1a3a30;
+  --orange: #fdcb6e;
+  --orange-bg: #3a2e1a;
+  --red: #ff7675;
+  --red-bg: #3a1a1a;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+input { font-family: inherit; outline: none; }
+
+/* ===== Animations ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+@keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(-200px) rotate(720deg); opacity: 0; } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+@keyframes ripple { 0% { box-shadow: 0 0 0 0 rgba(108,92,231,0.4); } 100% { box-shadow: 0 0 0 20px rgba(108,92,231,0); } }
+
+.page { display: none; animation: fadeIn 0.35s ease; }
+.page.active { display: block; }
+.page-enter { animation: slideUp 0.4s ease; }
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  background: var(--surface);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; z-index: 100;
+  transition: background var(--transition);
+}
+.navbar .logo {
+  font-size: 1.25rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.navbar .nav-actions { display: flex; gap: 8px; align-items: center; }
+.navbar .nav-actions button {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--bg); color: var(--text-secondary);
+  font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.navbar .nav-actions button:hover { background: var(--primary-bg); color: var(--primary); }
+
+/* ===== Tab Bar ===== */
+.tab-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 60px; background: var(--surface);
+  box-shadow: 0 -1px 8px rgba(0,0,0,0.06);
+  display: flex; justify-content: flex-start; align-items: center;
+  z-index: 100; transition: background var(--transition);
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: 0 4px;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-bar .tab-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: 0.7rem; font-weight: 500;
+  transition: all var(--transition); background: transparent;
+  min-width: 56px; flex-shrink: 0;
+}
+.tab-bar .tab-item .tab-icon { font-size: 1.3rem; line-height: 1; }
+.tab-bar .tab-item.active { color: var(--primary); background: var(--primary-bg); }
+.tab-bar .tab-item:hover:not(.active) { background: var(--surface-hover); }
+
+/* ===== Main Content ===== */
+.main-content {
+  padding-top: calc(var(--nav-height) + 16px);
+  padding-bottom: calc(60px + 20px);
+  max-width: 800px; margin: 0 auto; min-height: 100vh;
+}
+.container { padding: 0 16px; }
+
+/* ===== Top Header ===== */
+.page-header { text-align: center; padding: 20px 0 16px; }
+.page-header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+.page-header p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* ===== Cards / Grids ===== */
+.card-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  padding-bottom: 16px;
+}
+.category-card, .scene-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px 16px; text-align: center;
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+.category-card:hover, .scene-card:hover {
+  transform: translateY(-3px); box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+.category-card .card-icon { font-size: 2.2rem; margin-bottom: 8px; }
+.category-card .card-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+.category-card .card-count { color: var(--text-secondary); font-size: 0.8rem; }
+.category-card .card-progress {
+  margin-top: 8px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden;
+}
+.category-card .card-progress .bar {
+  height: 100%; background: var(--accent); border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* ===== Word Card ===== */
+.word-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 24px 20px; margin-bottom: 12px;
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: all var(--transition);
+  border-left: 4px solid var(--primary-light);
+}
+.word-card:hover { box-shadow: var(--shadow-lg); }
+.word-card .word-en {
+  font-size: 1.5rem; font-weight: 700; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.word-card .word-en .speak-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--primary-bg); color: var(--primary);
+  font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.word-card .word-en .speak-btn:hover { background: var(--primary); color: #fff; }
+.word-card .word-phonetic { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 6px; }
+.word-card .word-zh { font-size: 1.1rem; color: var(--text-secondary); }
+.word-card .word-actions {
+  display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end;
+}
+.word-card .word-actions button {
+  padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;
+  background: var(--bg); color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.word-card .word-actions button:hover { transform: scale(1.05); }
+.word-card .word-actions .btn-starred { background: var(--orange-bg); color: #e17055; }
+.word-card .word-actions .btn-mastered { background: var(--accent-bg); color: var(--accent); }
+
+/* ===== Phrase Card ===== */
+.phrase-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+.phrase-card:hover { box-shadow: var(--shadow-lg); }
+.phrase-card .phrase-en {
+  font-size: 1.15rem; font-weight: 600; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.phrase-card .phrase-en .speak-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary-bg); color: var(--primary);
+  font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.phrase-card .phrase-en .speak-btn:hover { background: var(--primary); color: #fff; }
+.phrase-card .phrase-zh { color: var(--text-secondary); font-size: 0.95rem; }
+
+/* ===== Topic Card (Grammar / Phonics) ===== */
+.topic-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+.topic-card:hover { box-shadow: var(--shadow-lg); border-color: var(--primary-light); }
+.topic-card .topic-title {
+  font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;
+  color: var(--primary);
+}
+.topic-card .topic-structure {
+  font-size: 0.9rem; color: var(--accent); font-weight: 600;
+  background: var(--accent-bg); display: inline-block;
+  padding: 2px 12px; border-radius: 8px; margin-bottom: 8px;
+  font-family: 'Courier New', monospace;
+}
+.topic-card .topic-explanation {
+  color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px;
+  line-height: 1.6;
+}
+.topic-card .topic-examples {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+}
+.topic-card .topic-examples .ex-tag {
+  background: var(--primary-bg); color: var(--primary);
+  padding: 3px 12px; border-radius: 12px; font-size: 0.85rem;
+  cursor: pointer; transition: all var(--transition);
+}
+.topic-card .topic-examples .ex-tag:hover { background: var(--primary); color: #fff; }
+
+/* ===== Rule Card (Phonics) ===== */
+.rule-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  border-left: 4px solid var(--accent);
+}
+.rule-card:hover { box-shadow: var(--shadow-lg); }
+.rule-card .rule-pattern {
+  font-size: 1.2rem; font-weight: 700; margin-bottom: 2px;
+  font-family: 'Courier New', monospace; color: var(--primary);
+}
+.rule-card .rule-sound {
+  color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 6px;
+}
+.rule-card .rule-examples {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.rule-card .rule-examples .ex-tag {
+  background: var(--accent-bg); color: var(--accent);
+  padding: 3px 14px; border-radius: 12px; font-size: 0.85rem;
+  font-weight: 500; cursor: pointer; transition: all var(--transition);
+}
+.rule-card .rule-examples .ex-tag:hover { background: var(--accent); color: #fff; }
+.rule-card .rule-desc {
+  margin-top: 6px; font-size: 0.85rem; color: var(--text-secondary);
+}
+
+/* ===== Content Section (Grammar explanations) ===== */
+.content-section {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); line-height: 1.8;
+}
+.content-section h3 {
+  font-size: 1.1rem; margin-bottom: 8px; color: var(--primary);
+}
+.content-section p { color: var(--text-secondary); font-size: 0.9rem; }
+.content-section .example-list { margin-top: 8px; }
+.content-section .example-list li {
+  list-style: none; padding: 4px 0; font-size: 0.9rem;
+  border-bottom: 1px solid var(--bg);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.content-section .example-list li .ex-en { font-weight: 500; }
+.content-section .example-list li .ex-zh { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* ===== Exercise ===== */
+.exercise-area {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 24px 20px; box-shadow: var(--shadow);
+  animation: scaleIn 0.3s ease;
+}
+.exercise-area .exercise-progress {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;
+}
+.exercise-area .progress-bar {
+  flex: 1; height: 6px; background: var(--bg); border-radius: 3px;
+  margin: 0 12px; overflow: hidden;
+}
+.exercise-area .progress-bar .fill {
+  height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 3px; transition: width 0.5s ease;
+}
+.exercise-area .exercise-prompt {
+  font-size: 1.5rem; font-weight: 700; text-align: center;
+  padding: 20px 0; line-height: 1.6;
+}
+.exercise-area .exercise-prompt .prompt-en { color: var(--text-secondary); font-size: 1rem; font-weight: 400; }
+.exercise-area .exercise-prompt .speak-hint {
+  display: inline-block; margin-top: 8px; font-size: 0.85rem;
+}
+.exercise-area .exercise-hint {
+  text-align: center; font-size: 0.85rem; color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.exercise-area .exercise-hint .phonetic { font-style: italic; }
+
+.exercise-options {
+  display: grid; gap: 10px;
+  grid-template-columns: 1fr 1fr; margin: 16px 0;
+}
+.exercise-options button {
+  padding: 14px; border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text);
+  font-size: 1rem; font-weight: 500;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+.exercise-options button:hover:not(:disabled) {
+  border-color: var(--primary-light); background: var(--primary-bg);
+}
+.exercise-options button.correct {
+  border-color: var(--accent) !important; background: var(--accent-bg) !important;
+  animation: bounce 0.3s ease;
+}
+.exercise-options button.wrong {
+  border-color: var(--red) !important; background: var(--red-bg) !important;
+  animation: shake 0.4s ease;
+}
+.exercise-options button:disabled { opacity: 1; }
+
+.exercise-input-area { text-align: center; margin: 16px 0; }
+.exercise-input-area input {
+  width: 80%; max-width: 300px; padding: 12px 16px;
+  border: 2px solid var(--bg); border-radius: var(--radius-sm);
+  font-size: 1.1rem; text-align: center; background: var(--bg);
+  color: var(--text); transition: all var(--transition);
+}
+.exercise-input-area input:focus { border-color: var(--primary); background: var(--surface); }
+.exercise-input-area input.correct { border-color: var(--accent) !important; background: var(--accent-bg) !important; }
+.exercise-input-area input.wrong { border-color: var(--red) !important; background: var(--red-bg) !important; }
+.exercise-input-area .input-feedback { margin-top: 8px; font-weight: 600; font-size: 1rem; }
+
+.exercise-controls {
+  display: flex; gap: 10px; justify-content: center; margin-top: 20px;
+}
+.exercise-btn {
+  padding: 10px 28px; border-radius: 25px; font-weight: 600; font-size: 0.95rem;
+  background: var(--primary); color: #fff;
+  transition: all var(--transition);
+}
+.exercise-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(108,92,231,0.3); }
+.exercise-btn-secondary {
+  background: var(--bg); color: var(--text-secondary);
+}
+
+/* ===== Exercise Result ===== */
+.exercise-result {
+  text-align: center; padding: 30px 20px;
+}
+.exercise-result .result-icon { font-size: 3rem; margin-bottom: 12px; }
+.exercise-result .result-score { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+.exercise-result .result-detail { color: var(--text-secondary); margin: 8px 0 20px; }
+.exercise-result .result-stats {
+  display: flex; justify-content: center; gap: 30px; margin: 16px 0;
+}
+.exercise-result .result-stats .stat-item { text-align: center; }
+.exercise-result .result-stats .stat-item .num { font-size: 1.5rem; font-weight: 700; }
+.exercise-result .result-stats .stat-item .label { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ===== Exercise Type Selection ===== */
+.exercise-type-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.exercise-type-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 24px 16px; text-align: center;
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+.exercise-type-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--primary-light); }
+.exercise-type-card .type-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.exercise-type-card .type-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+.exercise-type-card .type-desc { color: var(--text-secondary); font-size: 0.8rem; }
+
+/* ===== Progress Page ===== */
+.stats-overview {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 18px 14px; text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-card .stat-number { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+.stat-card .stat-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+.stat-card .stat-icon { font-size: 1.5rem; margin-bottom: 4px; }
+
+/* ===== Settings ===== */
+.setting-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid var(--bg);
+}
+.setting-item:last-child { border-bottom: none; }
+.setting-item .setting-label { font-weight: 500; }
+.setting-item .setting-desc { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* Toggle Switch */
+.toggle {
+  width: 48px; height: 26px; background: #ccc; border-radius: 13px;
+  position: relative; cursor: pointer; transition: all var(--transition); flex-shrink: 0;
+}
+.toggle.active { background: var(--primary); }
+.toggle .toggle-knob {
+  width: 22px; height: 22px; background: #fff; border-radius: 50%;
+  position: absolute; top: 2px; left: 2px;
+  transition: all var(--transition); box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle.active .toggle-knob { left: 24px; }
+
+/* ===== Back Button ===== */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 500;
+  background: var(--bg); color: var(--text-secondary);
+  transition: all var(--transition); margin-bottom: 12px;
+}
+.back-btn:hover { background: var(--primary-bg); color: var(--primary); }
+
+/* ===== Search ===== */
+.search-box {
+  width: 100%; padding: 10px 16px; border-radius: var(--radius-sm);
+  border: 2px solid var(--bg); background: var(--surface);
+  color: var(--text); font-size: 0.95rem; margin-bottom: 16px;
+  transition: all var(--transition);
+}
+.search-box:focus { border-color: var(--primary); }
+.search-box::placeholder { color: var(--text-secondary); }
+
+/* ===== Empty State ===== */
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+/* ===== Favorites Badge ===== */
+.star-count {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--orange); font-size: 0.85rem; font-weight: 500;
+}
+
+/* ===== Confetti ===== */
+.confetti-container { position: fixed; top: 50%; left: 50%; pointer-events: none; z-index: 999; }
+.confetti-piece {
+  position: absolute; width: 10px; height: 10px; border-radius: 2px;
+  animation: confetti 1.2s ease-out forwards;
+}
+
+/* ===== Stars & Level ===== */
+.star-display {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: linear-gradient(135deg, #ffd700, #ffb300);
+  color: #7c4d00; padding: 4px 14px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  transition: all var(--transition); white-space: nowrap;
+}
+.star-display:hover { transform: scale(1.05); box-shadow: 0 2px 10px rgba(255,215,0,0.4); }
+.star-display .star-icon { font-size: 1rem; }
+.star-display .level-badge {
+  background: rgba(124,77,0,0.15); padding: 1px 8px;
+  border-radius: 10px; font-size: 0.7rem; margin-left: 2px;
+}
+
+/* Star fly-in animation */
+@keyframes starFly { 0% { transform: translateY(80px) scale(0.3); opacity: 0; } 60% { transform: translateY(-15px) scale(1.2); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes floatX { 0%,100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+@keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes popIn { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes glow { 0%,100% { box-shadow: 0 0 5px rgba(108,92,231,0.3); } 50% { box-shadow: 0 0 20px rgba(108,92,231,0.6); } }
+
+.star-fly {
+  position: fixed; font-size: 2rem; z-index: 1000; pointer-events: none;
+  animation: starFly 0.8s cubic-bezier(.5,1.5,.5,1) forwards;
+}
+
+/* ===== Game Pages ===== */
+.game-area {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow);
+}
+.game-area .game-header {
+  text-align: center; margin-bottom: 16px;
+}
+.game-area .game-header .game-score {
+  font-size: 1.2rem; font-weight: 700; color: var(--primary);
+}
+.game-area .game-header .game-timer {
+  font-size: 0.9rem; color: var(--text-secondary);
+}
+
+/* Memory Game */
+.memory-grid {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 400px; margin: 0 auto;
+}
+.memory-card {
+  aspect-ratio: 1; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 700; cursor: pointer;
+  transition: all 0.4s cubic-bezier(.4,1.5,.6,1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  color: transparent; user-select: none;
+  min-height: 70px; border: 3px solid transparent;
+}
+.memory-card.flipped {
+  background: var(--surface); color: var(--text);
+  transform: rotateY(360deg) scale(1.02);
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 20px rgba(108,92,231,0.25);
+}
+.memory-card.matched {
+  background: var(--accent-bg); color: var(--accent);
+  border-color: var(--accent); cursor: default;
+  box-shadow: 0 4px 15px rgba(0,184,148,0.3);
+  animation: popIn 0.4s ease;
+}
+.memory-card.wrong {
+  animation: shake 0.4s ease;
+  border-color: var(--red);
+}
+.memory-card:hover:not(.flipped):not(.matched) {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(108,92,231,0.3);
+}
+
+/* Pop Game */
+.pop-area {
+  position: relative; height: 350px; overflow: hidden;
+  background: linear-gradient(180deg, #e8f4fd, #d4f5e8);
+  border-radius: var(--radius-sm); margin: 12px 0;
+  cursor: pointer;
+}
+[data-theme="dark"] .pop-area {
+  background: linear-gradient(180deg, #1a2a3a, #1a3a30);
+}
+.pop-bubble {
+  position: absolute; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.1), 0 4px 15px rgba(0,0,0,0.1);
+  user-select: none; animation: popIn 0.3s ease;
+}
+.pop-bubble:hover { transform: scale(1.1); }
+.pop-bubble.correct {
+  animation: popBurst 0.5s ease forwards;
+}
+@keyframes popBurst {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Floating background decoration */
+.floating-deco {
+  position: fixed; pointer-events: none; z-index: -1;
+  font-size: 2rem; opacity: 0.12;
+}
+.floating-deco:nth-child(1) { top: 10%; left: 5%; animation: floatY 4s ease-in-out infinite; }
+.floating-deco:nth-child(2) { top: 30%; right: 8%; animation: floatX 5s ease-in-out infinite; }
+.floating-deco:nth-child(3) { top: 55%; left: 3%; animation: floatY 6s ease-in-out infinite 1s; }
+.floating-deco:nth-child(4) { top: 75%; right: 5%; animation: floatX 4.5s ease-in-out infinite 0.5s; }
+.floating-deco:nth-child(5) { bottom: 80px; left: 10%; animation: wiggle 3s ease-in-out infinite; }
+
+/* Level Up overlay */
+.level-up-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.5); animation: fadeIn 0.3s ease;
+}
+.level-up-overlay .level-up-box {
+  background: var(--surface); border-radius: 24px;
+  padding: 40px 32px; text-align: center;
+  animation: popIn 0.5s cubic-bezier(.4,1.5,.6,1);
+  max-width: 320px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.level-up-box .level-icon { font-size: 4rem; margin-bottom: 8px; }
+.level-up-box .level-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+.level-up-box .level-sub { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.level-up-box .level-btn {
+  padding: 10px 32px; border-radius: 25px; background: var(--primary);
+  color: #fff; font-weight: 600; font-size: 1rem;
+  transition: all var(--transition);
+}
+.level-up-box .level-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(108,92,231,0.3); }
+
+/* Kid-friendly: bigger tap targets */
+@media (max-width: 480px) {
+  .memory-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .memory-card { min-height: 60px; font-size: 1.1rem; }
+  .pop-area { height: 280px; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .exercise-options { grid-template-columns: 1fr; }
+  .exercise-type-grid { grid-template-columns: 1fr 1fr; }
+  .stats-overview { grid-template-columns: repeat(2, 1fr); }
+  .word-card .word-en { font-size: 1.25rem; }
+  .page-header h1 { font-size: 1.3rem; }
+  .exercise-area .exercise-prompt { font-size: 1.2rem; }
+}
+@media (min-width: 768px) {
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .exercise-type-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar">
+  <div class="logo">📚 学英语</div>
+  <div class="nav-actions">
+    <span class="star-display" id="starDisplay" onclick="showLevelPopup()" title="点击查看等级">
+      <span class="star-icon">⭐</span>
+      <span id="starCount">0</span>
+      <span class="level-badge" id="levelBadge">🌟 Lv.1</span>
+    </span>
+    <button id="kidModeToggle" title="切换到幼儿图片模式" aria-label="切换幼儿模式" onclick="toggleKidMode()">🧒</button>
+    <button id="themeToggle" title="切换夜间模式" aria-label="切换夜间模式">🌙</button>
+  </div>
+</nav>
+
+<!-- Floating decorations -->
+<div class="floating-deco">A</div>
+<div class="floating-deco">B</div>
+<div class="floating-deco">C</div>
+<div class="floating-deco">⭐</div>
+<div class="floating-deco">💫</div>
+
+<!-- ===== Main ===== -->
+<div class="main-content" id="app">
+
+  <!-- ===== Home Page ===== -->
+  <div class="page active" id="page-home">
+    <div class="container page-enter">
+      <div class="page-header">
+        <h1>🌟 轻松学英语</h1>
+        <p>从零开始，每天进步一点点</p>
+      </div>
+      <div class="card-grid">
+        <div class="category-card" onclick="router.go('words')">
+          <div class="card-icon">📖</div>
+          <div class="card-title">单词学习</div>
+          <div class="card-count">分类记忆，夯实基础</div>
+        </div>
+        <div class="category-card" onclick="router.go('phrases')">
+          <div class="card-icon">💬</div>
+          <div class="card-title">实用短语</div>
+          <div class="card-count">场景对话，即学即用</div>
+        </div>
+        <div class="category-card" onclick="router.go('picture-learn')">
+          <div class="card-icon">🖼️</div>
+          <div class="card-title">看图学词</div>
+          <div class="card-count">看图案，学英语</div>
+        </div>
+        <div class="category-card" onclick="router.go('phonics')">
+          <div class="card-icon">🔊</div>
+          <div class="card-title">自然拼读</div>
+          <div class="card-count">见词能读，听音能写</div>
+        </div>
+        <div class="category-card" onclick="router.go('grammar')">
+          <div class="card-icon">📝</div>
+          <div class="card-title">英语语法</div>
+          <div class="card-count">系统学习语法规则</div>
+        </div>
+        <div class="category-card" onclick="router.go('games')">
+          <div class="card-icon">🎮</div>
+          <div class="card-title">趣味游戏</div>
+          <div class="card-count">边玩边学，赢星星 ⭐</div>
+        </div>
+        <div class="category-card" onclick="router.go('exercises')">
+          <div class="card-icon">✍️</div>
+          <div class="card-title">互动练习</div>
+          <div class="card-count">巩固记忆，检测成果</div>
+        </div>
+        <div class="category-card" onclick="router.go('progress')">
+          <div class="card-icon">📊</div>
+          <div class="card-title">学习进度</div>
+          <div class="card-count">查看轨迹，持续进步</div>
+        </div>
+      </div>
+      <!-- Daily Motivation -->
+      <div id="homeMotivation" style="text-align:center;padding:24px 0 12px;color:var(--text-secondary);font-size:0.9rem;line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <!-- ===== Words Page ===== -->
+  <div class="page" id="page-words">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>📖 单词学习</h1>
+        <p>选择主题分类开始学习</p>
+      </div>
+      <div id="wordCategories" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Word Detail Page ===== -->
+  <div class="page" id="page-word-detail">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('words')">← 返回分类</button>
+      <div id="wordDetailHeader" class="page-header"></div>
+      <input type="text" class="search-box" id="wordSearch" placeholder="🔍 搜索当前分类的单词..." oninput="renderWordDetail()">
+      <div id="wordList"></div>
+    </div>
+  </div>
+
+  <!-- ===== Phrases Page ===== -->
+  <div class="page" id="page-phrases">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>💬 实用短语</h1>
+        <p>场景分类，即学即用</p>
+      </div>
+      <div id="phraseScenes" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Phrase Detail Page ===== -->
+  <div class="page" id="page-phrase-detail">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('phrases')">← 返回场景</button>
+      <div id="phraseDetailHeader" class="page-header"></div>
+      <div id="phraseList"></div>
+    </div>
+  </div>
+
+  <!-- ===== Exercises Page ===== -->
+  <div class="page" id="page-exercises">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>✍️ 互动练习</h1>
+        <p>选择练习方式，巩固所学知识</p>
+      </div>
+      <div id="exerciseTypes" class="exercise-type-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Exercise Session Page ===== -->
+  <div class="page" id="page-exercise-session">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('exercises')">← 退出练习</button>
+      <div id="exerciseContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== Progress Page ===== -->
+  <div class="page" id="page-progress">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>📊 学习进度</h1>
+        <p>你的努力，看得见</p>
+      </div>
+      <div id="progressContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== Phonics Page ===== -->
+  <div class="page" id="page-phonics">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>🔊 自然拼读</h1>
+        <p>掌握发音规则，见词能读</p>
+      </div>
+      <div id="phonicsCategories" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Phonics Detail Page ===== -->
+  <div class="page" id="page-phonics-detail">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('phonics')">← 返回分类</button>
+      <div id="phonicsDetailHeader" class="page-header"></div>
+      <div id="phonicsRuleList"></div>
+    </div>
+  </div>
+
+  <!-- ===== Grammar Page ===== -->
+  <div class="page" id="page-grammar">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>📝 英语语法</h1>
+        <p>系统学习语法知识</p>
+      </div>
+      <div id="grammarCategories" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Grammar Detail Page ===== -->
+  <div class="page" id="page-grammar-detail">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('grammar')">← 返回分类</button>
+      <div id="grammarDetailHeader" class="page-header"></div>
+      <div id="grammarTopicList"></div>
+    </div>
+  </div>
+
+  <!-- ===== Games Page ===== -->
+  <div class="page" id="page-games">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>🎮 趣味游戏</h1>
+        <p>边玩边学，赢取星星 ⭐</p>
+      </div>
+      <div id="gameList" class="exercise-type-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Memory Game Page ===== -->
+  <div class="page" id="page-memory-game">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('games')">← 返回游戏</button>
+      <div id="memoryGameContent">
+        <div class="page-header">
+          <h1>🃏 翻翻卡配对</h1>
+          <p>找到中英文配对！</p>
+        </div>
+        <div class="game-area">
+          <div class="game-header">
+            <div class="game-score">⭐ 得分: <span id="memoryScore">0</span> &nbsp;|&nbsp; 配对: <span id="memoryMatches">0</span>/<span id="memoryTotal">0</span></div>
+          </div>
+          <div id="memoryGrid" class="memory-grid"></div>
+          <div style="text-align:center;margin-top:16px;">
+            <button class="exercise-btn" id="memoryRestartBtn" onclick="startMemoryGame()">🔄 重新开始</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Pop Game Page ===== -->
+  <div class="page" id="page-pop-game">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('games')">← 返回游戏</button>
+      <div id="popGameContent">
+        <div class="page-header">
+          <h1>🫧 泡泡单词</h1>
+          <p>点击正确的泡泡！</p>
+        </div>
+        <div class="game-area">
+          <div class="game-header">
+            <div class="game-score">⭐ 得分: <span id="popScore">0</span> &nbsp;|&nbsp; ❤️ <span id="popLives">3</span></div>
+            <div class="game-timer" id="popQuestion">准备开始...</div>
+          </div>
+          <div id="popArea" class="pop-area"></div>
+          <div style="text-align:center;margin-top:12px;">
+            <button class="exercise-btn" id="popRestartBtn" onclick="startPopGame()">🔄 重新开始</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Picture Learning Page ===== -->
+  <div class="page" id="page-picture-learn">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('home')">← 返回首页</button>
+      <div class="page-header">
+        <h1>🖼️ 看图学单词</h1>
+        <p>看图案，学英语！</p>
+      </div>
+      <div id="pictureLearnCategories" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Picture Learning Session ===== -->
+  <div class="page" id="page-picture-session">
+    <div class="container">
+      <button class="back-btn" onclick="router.go('picture-learn')">← 返回分类</button>
+      <div id="pictureSessionHeader" class="page-header"></div>
+      <div id="pictureSessionContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== Tab Bar ===== -->
+<div class="tab-bar">
+  <button class="tab-item active" data-tab="home" onclick="router.go('home')">
+    <span class="tab-icon">🏠</span> 首页
+  </button>
+  <button class="tab-item" data-tab="words" onclick="router.go('words')">
+    <span class="tab-icon">📖</span> 单词
+  </button>
+  <button class="tab-item" data-tab="phrases" onclick="router.go('phrases')">
+    <span class="tab-icon">💬</span> 短语
+  </button>
+  <button class="tab-item" data-tab="phonics" onclick="router.go('phonics')">
+    <span class="tab-icon">🔊</span> 拼读
+  </button>
+  <button class="tab-item" data-tab="grammar" onclick="router.go('grammar')">
+    <span class="tab-icon">📝</span> 语法
+  </button>
+  <button class="tab-item" data-tab="games" onclick="router.go('games')">
+    <span class="tab-icon">🎮</span> 游戏
+  </button>
+  <button class="tab-item" data-tab="exercises" onclick="router.go('exercises')">
+    <span class="tab-icon">✍️</span> 练习
+  </button>
+  <button class="tab-item" data-tab="progress" onclick="router.go('progress')">
+    <span class="tab-icon">📊</span> 进度
+  </button>
+</div>
+
+<script>
+/* ============================================================
+   DATA - 学习数据
+   ============================================================ */
+
+// 单词数据：按主题分类
+const WORD_DATA = [
+  {
+    id: 'basic', name: '基础词汇', icon: '🔤',
+    words: [
+      { en: 'hello', zh: '你好', phonetic: '/həˈloʊ/' },
+      { en: 'goodbye', zh: '再见', phonetic: '/ɡʊdˈbaɪ/' },
+      { en: 'yes', zh: '是的', phonetic: '/jes/' },
+      { en: 'no', zh: '不', phonetic: '/noʊ/' },
+      { en: 'please', zh: '请', phonetic: '/pliːz/' },
+      { en: 'thank you', zh: '谢谢', phonetic: '/θæŋk juː/' },
+      { en: 'sorry', zh: '对不起', phonetic: '/ˈsɒri/' },
+      { en: 'help', zh: '帮助', phonetic: '/help/' },
+      { en: 'okay', zh: '好的', phonetic: '/oʊˈkeɪ/' },
+      { en: 'good', zh: '好的/棒的', phonetic: '/ɡʊd/' },
+      { en: 'bad', zh: '坏的', phonetic: '/bæd/' },
+      { en: 'big', zh: '大的', phonetic: '/bɪɡ/' },
+      { en: 'small', zh: '小的', phonetic: '/smɔːl/' },
+      { en: 'new', zh: '新的', phonetic: '/njuː/' },
+      { en: 'old', zh: '旧的/老的', phonetic: '/oʊld/' },
+    ]
+  },
+  {
+    id: 'food', name: '食物与饮料', icon: '🍎',
+    words: [
+      { en: 'water', zh: '水', phonetic: '/ˈwɔːtər/' },
+      { en: 'milk', zh: '牛奶', phonetic: '/mɪlk/' },
+      { en: 'bread', zh: '面包', phonetic: '/bred/' },
+      { en: 'rice', zh: '米饭', phonetic: '/raɪs/' },
+      { en: 'egg', zh: '鸡蛋', phonetic: '/eɡ/' },
+      { en: 'apple', zh: '苹果', phonetic: '/ˈæpəl/' },
+      { en: 'banana', zh: '香蕉', phonetic: '/bəˈnænə/' },
+      { en: 'orange', zh: '橙子', phonetic: '/ˈɒrɪndʒ/' },
+      { en: 'chicken', zh: '鸡肉', phonetic: '/ˈtʃɪkɪn/' },
+      { en: 'fish', zh: '鱼', phonetic: '/fɪʃ/' },
+      { en: 'coffee', zh: '咖啡', phonetic: '/ˈkɒfi/' },
+      { en: 'tea', zh: '茶', phonetic: '/tiː/' },
+      { en: 'sugar', zh: '糖', phonetic: '/ˈʃʊɡər/' },
+      { en: 'salt', zh: '盐', phonetic: '/sɔːlt/' },
+      { en: 'cake', zh: '蛋糕', phonetic: '/keɪk/' },
+    ]
+  },
+  {
+    id: 'animals', name: '动物', icon: '🐾',
+    words: [
+      { en: 'cat', zh: '猫', phonetic: '/kæt/' },
+      { en: 'dog', zh: '狗', phonetic: '/dɒɡ/' },
+      { en: 'bird', zh: '鸟', phonetic: '/bɜːrd/' },
+      { en: 'fish', zh: '鱼', phonetic: '/fɪʃ/' },
+      { en: 'horse', zh: '马', phonetic: '/hɔːrs/' },
+      { en: 'pig', zh: '猪', phonetic: '/pɪɡ/' },
+      { en: 'rabbit', zh: '兔子', phonetic: '/ˈræbɪt/' },
+      { en: 'bear', zh: '熊', phonetic: '/ber/' },
+      { en: 'elephant', zh: '大象', phonetic: '/ˈelɪfənt/' },
+      { en: 'monkey', zh: '猴子', phonetic: '/ˈmʌŋki/' },
+      { en: 'tiger', zh: '老虎', phonetic: '/ˈtaɪɡər/' },
+      { en: 'lion', zh: '狮子', phonetic: '/ˈlaɪən/' },
+      { en: 'sheep', zh: '羊', phonetic: '/ʃiːp/' },
+      { en: 'duck', zh: '鸭子', phonetic: '/dʌk/' },
+      { en: 'cow', zh: '牛', phonetic: '/kaʊ/' },
+    ]
+  },
+  {
+    id: 'colors', name: '颜色与形状', icon: '🎨',
+    words: [
+      { en: 'red', zh: '红色', phonetic: '/red/' },
+      { en: 'blue', zh: '蓝色', phonetic: '/bluː/' },
+      { en: 'green', zh: '绿色', phonetic: '/ɡriːn/' },
+      { en: 'yellow', zh: '黄色', phonetic: '/ˈjeloʊ/' },
+      { en: 'white', zh: '白色', phonetic: '/waɪt/' },
+      { en: 'black', zh: '黑色', phonetic: '/blæk/' },
+      { en: 'pink', zh: '粉色', phonetic: '/pɪŋk/' },
+      { en: 'purple', zh: '紫色', phonetic: '/ˈpɜːrpəl/' },
+      { en: 'gray', zh: '灰色', phonetic: '/ɡreɪ/' },
+      { en: 'circle', zh: '圆形', phonetic: '/ˈsɜːrkəl/' },
+      { en: 'square', zh: '正方形', phonetic: '/skwer/' },
+      { en: 'triangle', zh: '三角形', phonetic: '/ˈtraɪæŋɡəl/' },
+    ]
+  },
+  {
+    id: 'numbers', name: '数字', icon: '🔢',
+    words: [
+      { en: 'one', zh: '一', phonetic: '/wʌn/' },
+      { en: 'two', zh: '二', phonetic: '/tuː/' },
+      { en: 'three', zh: '三', phonetic: '/θriː/' },
+      { en: 'four', zh: '四', phonetic: '/fɔːr/' },
+      { en: 'five', zh: '五', phonetic: '/faɪv/' },
+      { en: 'six', zh: '六', phonetic: '/sɪks/' },
+      { en: 'seven', zh: '七', phonetic: '/ˈsevən/' },
+      { en: 'eight', zh: '八', phonetic: '/eɪt/' },
+      { en: 'nine', zh: '九', phonetic: '/naɪn/' },
+      { en: 'ten', zh: '十', phonetic: '/ten/' },
+    ]
+  },
+  {
+    id: 'family', name: '家庭与人物', icon: '👨‍👩‍👧‍👦',
+    words: [
+      { en: 'mother', zh: '妈妈', phonetic: '/ˈmʌðər/' },
+      { en: 'father', zh: '爸爸', phonetic: '/ˈfɑːðər/' },
+      { en: 'sister', zh: '姐妹', phonetic: '/ˈsɪstər/' },
+      { en: 'brother', zh: '兄弟', phonetic: '/ˈbrʌðər/' },
+      { en: 'baby', zh: '宝宝', phonetic: '/ˈbeɪbi/' },
+      { en: 'grandma', zh: '奶奶/外婆', phonetic: '/ˈɡrænmɑː/' },
+      { en: 'grandpa', zh: '爷爷/外公', phonetic: '/ˈɡrænpɑː/' },
+      { en: 'friend', zh: '朋友', phonetic: '/frend/' },
+      { en: 'teacher', zh: '老师', phonetic: '/ˈtiːtʃər/' },
+      { en: 'student', zh: '学生', phonetic: '/ˈstuːdnt/' },
+      { en: 'boy', zh: '男孩', phonetic: '/bɔɪ/' },
+      { en: 'girl', zh: '女孩', phonetic: '/ɡɜːrl/' },
+    ]
+  },
+  {
+    id: 'weather', name: '天气与自然', icon: '🌤️',
+    words: [
+      { en: 'sun', zh: '太阳', phonetic: '/sʌn/' },
+      { en: 'moon', zh: '月亮', phonetic: '/muːn/' },
+      { en: 'star', zh: '星星', phonetic: '/stɑːr/' },
+      { en: 'rain', zh: '雨', phonetic: '/reɪn/' },
+      { en: 'snow', zh: '雪', phonetic: '/snoʊ/' },
+      { en: 'wind', zh: '风', phonetic: '/wɪnd/' },
+      { en: 'cloud', zh: '云', phonetic: '/klaʊd/' },
+      { en: 'hot', zh: '热的', phonetic: '/hɒt/' },
+      { en: 'cold', zh: '冷的', phonetic: '/koʊld/' },
+      { en: 'warm', zh: '温暖的', phonetic: '/wɔːrm/' },
+      { en: 'tree', zh: '树', phonetic: '/triː/' },
+      { en: 'flower', zh: '花', phonetic: '/ˈflaʊər/' },
+    ]
+  },
+  {
+    id: 'body', name: '身体部位', icon: '🧍',
+    words: [
+      { en: 'head', zh: '头', phonetic: '/hed/' },
+      { en: 'hair', zh: '头发', phonetic: '/her/' },
+      { en: 'eye', zh: '眼睛', phonetic: '/aɪ/' },
+      { en: 'ear', zh: '耳朵', phonetic: '/ɪr/' },
+      { en: 'nose', zh: '鼻子', phonetic: '/noʊz/' },
+      { en: 'mouth', zh: '嘴巴', phonetic: '/maʊθ/' },
+      { en: 'hand', zh: '手', phonetic: '/hænd/' },
+      { en: 'foot', zh: '脚', phonetic: '/fʊt/' },
+      { en: 'arm', zh: '手臂', phonetic: '/ɑːrm/' },
+      { en: 'leg', zh: '腿', phonetic: '/leɡ/' },
+    ]
+  },
+  {
+    id: 'daily', name: '日常用品', icon: '🛋️',
+    words: [
+      { en: 'book', zh: '书', phonetic: '/bʊk/' },
+      { en: 'pen', zh: '笔', phonetic: '/pen/' },
+      { en: 'phone', zh: '手机', phonetic: '/foʊn/' },
+      { en: 'key', zh: '钥匙', phonetic: '/kiː/' },
+      { en: 'door', zh: '门', phonetic: '/dɔːr/' },
+      { en: 'window', zh: '窗户', phonetic: '/ˈwɪndoʊ/' },
+      { en: 'chair', zh: '椅子', phonetic: '/tʃer/' },
+      { en: 'table', zh: '桌子', phonetic: '/ˈteɪbəl/' },
+      { en: 'bed', zh: '床', phonetic: '/bed/' },
+      { en: 'clock', zh: '时钟', phonetic: '/klɒk/' },
+    ]
+  },
+  // ================ 小学基础词汇 ================
+  {
+    id: 'elem-basic', name: '初级基础', icon: '🔤',
+    words: [
+      { en: 'I', zh: '我', phonetic: '/aɪ/' },
+      { en: 'you', zh: '你', phonetic: '/juː/' },
+      { en: 'he', zh: '他', phonetic: '/hiː/' },
+      { en: 'she', zh: '她', phonetic: '/ʃiː/' },
+      { en: 'it', zh: '它', phonetic: '/ɪt/' },
+      { en: 'we', zh: '我们', phonetic: '/wiː/' },
+      { en: 'they', zh: '他们', phonetic: '/ðeɪ/' },
+      { en: 'my', zh: '我的', phonetic: '/maɪ/' },
+      { en: 'your', zh: '你的', phonetic: '/jɔːr/' },
+      { en: 'name', zh: '名字', phonetic: '/neɪm/' },
+      { en: 'like', zh: '喜欢', phonetic: '/laɪk/' },
+      { en: 'have', zh: '有', phonetic: '/hæv/' },
+      { en: 'want', zh: '想要', phonetic: '/wɒnt/' },
+      { en: 'can', zh: '能/可以', phonetic: '/kæn/' },
+      { en: 'go', zh: '去', phonetic: '/ɡoʊ/' },
+      { en: 'come', zh: '来', phonetic: '/kʌm/' },
+      { en: 'see', zh: '看见', phonetic: '/siː/' },
+      { en: 'look', zh: '看', phonetic: '/lʊk/' },
+      { en: 'play', zh: '玩/播放', phonetic: '/pleɪ/' },
+      { en: 'run', zh: '跑', phonetic: '/rʌn/' },
+      { en: 'sit', zh: '坐', phonetic: '/sɪt/' },
+      { en: 'stand', zh: '站', phonetic: '/stænd/' },
+      { en: 'eat', zh: '吃', phonetic: '/iːt/' },
+      { en: 'drink', zh: '喝', phonetic: '/drɪŋk/' },
+      { en: 'sleep', zh: '睡觉', phonetic: '/sliːp/' },
+      { en: 'home', zh: '家', phonetic: '/hoʊm/' },
+      { en: 'school', zh: '学校', phonetic: '/skuːl/' },
+      { en: 'happy', zh: '快乐的', phonetic: '/ˈhæpi/' },
+      { en: 'sad', zh: '伤心的', phonetic: '/sæd/' },
+      { en: 'beautiful', zh: '美丽的', phonetic: '/ˈbjuːtɪfl/' },
+    ]
+  },
+  {
+    id: 'elem-inter', name: '初级进阶', icon: '📚',
+    words: [
+      { en: 'down', zh: '向下', phonetic: '/daʊn/' },
+      { en: 'up', zh: '向上', phonetic: '/ʌp/' },
+      { en: 'in', zh: '在...里面', phonetic: '/ɪn/' },
+      { en: 'on', zh: '在...上面', phonetic: '/ɒn/' },
+      { en: 'under', zh: '在...下面', phonetic: '/ˈʌndər/' },
+      { en: 'behind', zh: '在...后面', phonetic: '/bɪˈhaɪnd/' },
+      { en: 'next to', zh: '在...旁边', phonetic: '/nekst tuː/' },
+      { en: 'between', zh: '在...之间', phonetic: '/bɪˈtwiːn/' },
+      { en: 'today', zh: '今天', phonetic: '/təˈdeɪ/' },
+      { en: 'tomorrow', zh: '明天', phonetic: '/təˈmɒroʊ/' },
+      { en: 'yesterday', zh: '昨天', phonetic: '/ˈjestərdeɪ/' },
+      { en: 'now', zh: '现在', phonetic: '/naʊ/' },
+      { en: 'always', zh: '总是', phonetic: '/ˈɔːlweɪz/' },
+      { en: 'often', zh: '经常', phonetic: '/ˈɒfn/' },
+      { en: 'sometimes', zh: '有时候', phonetic: '/ˈsʌmtaɪmz/' },
+      { en: 'never', zh: '从不', phonetic: '/ˈnevər/' },
+      { en: 'here', zh: '这里', phonetic: '/hɪr/' },
+      { en: 'there', zh: '那里', phonetic: '/ðer/' },
+      { en: 'every', zh: '每一个', phonetic: '/ˈevri/' },
+      { en: 'all', zh: '全部', phonetic: '/ɔːl/' },
+      { en: 'some', zh: '一些', phonetic: '/sʌm/' },
+      { en: 'many', zh: '许多', phonetic: '/ˈmeni/' },
+      { en: 'much', zh: '很多', phonetic: '/mʌtʃ/' },
+      { en: 'very', zh: '非常', phonetic: '/ˈveri/' },
+      { en: 'too', zh: '也/太', phonetic: '/tuː/' },
+      { en: 'also', zh: '也', phonetic: '/ˈɔːlsoʊ/' },
+      { en: 'only', zh: '仅仅', phonetic: '/ˈoʊnli/' },
+      { en: 'really', zh: '真正地', phonetic: '/ˈriːəli/' },
+      { en: 'so', zh: '所以/那么', phonetic: '/soʊ/' },
+      { en: 'but', zh: '但是', phonetic: '/bʌt/' },
+    ]
+  },
+  // ================ 小学进阶词汇 ================
+  {
+    id: 'action-verbs', name: '动作动词', icon: '🏃',
+    words: [
+      { en: 'walk', zh: '走路', phonetic: '/wɔːk/' },
+      { en: 'jump', zh: '跳', phonetic: '/dʒʌmp/' },
+      { en: 'swim', zh: '游泳', phonetic: '/swɪm/' },
+      { en: 'fly', zh: '飞', phonetic: '/flaɪ/' },
+      { en: 'sing', zh: '唱歌', phonetic: '/sɪŋ/' },
+      { en: 'dance', zh: '跳舞', phonetic: '/dæns/' },
+      { en: 'draw', zh: '画画', phonetic: '/drɔː/' },
+      { en: 'write', zh: '写', phonetic: '/raɪt/' },
+      { en: 'read', zh: '阅读', phonetic: '/riːd/' },
+      { en: 'listen', zh: '听', phonetic: '/ˈlɪsn/' },
+      { en: 'speak', zh: '说话', phonetic: '/spiːk/' },
+      { en: 'tell', zh: '告诉', phonetic: '/tel/' },
+      { en: 'ask', zh: '问', phonetic: '/æsk/' },
+      { en: 'answer', zh: '回答', phonetic: '/ˈænsər/' },
+      { en: 'give', zh: '给', phonetic: '/ɡɪv/' },
+      { en: 'take', zh: '拿/花费', phonetic: '/teɪk/' },
+      { en: 'make', zh: '制作/使', phonetic: '/meɪk/' },
+      { en: 'put', zh: '放', phonetic: '/pʊt/' },
+      { en: 'find', zh: '找到', phonetic: '/faɪnd/' },
+      { en: 'keep', zh: '保持', phonetic: '/kiːp/' },
+      { en: 'begin', zh: '开始', phonetic: '/bɪˈɡɪn/' },
+      { en: 'finish', zh: '完成', phonetic: '/ˈfɪnɪʃ/' },
+      { en: 'remember', zh: '记住', phonetic: '/rɪˈmembər/' },
+      { en: 'forget', zh: '忘记', phonetic: '/fərˈɡet/' },
+      { en: 'learn', zh: '学习', phonetic: '/lɜːrn/' },
+    ]
+  },
+  {
+    id: 'adjectives', name: '形容词', icon: '🌈',
+    words: [
+      { en: 'fast', zh: '快的', phonetic: '/fæst/' },
+      { en: 'slow', zh: '慢的', phonetic: '/sloʊ/' },
+      { en: 'tall', zh: '高的', phonetic: '/tɔːl/' },
+      { en: 'short', zh: '矮的/短的', phonetic: '/ʃɔːrt/' },
+      { en: 'long', zh: '长的', phonetic: '/lɒŋ/' },
+      { en: 'clean', zh: '干净的', phonetic: '/kliːn/' },
+      { en: 'dirty', zh: '脏的', phonetic: '/ˈdɜːrti/' },
+      { en: 'easy', zh: '容易的', phonetic: '/ˈiːzi/' },
+      { en: 'difficult', zh: '困难的', phonetic: '/ˈdɪfɪkəlt/' },
+      { en: 'important', zh: '重要的', phonetic: '/ɪmˈpɔːrtnt/' },
+      { en: 'interesting', zh: '有趣的', phonetic: '/ˈɪntrəstɪŋ/' },
+      { en: 'boring', zh: '无聊的', phonetic: '/ˈbɔːrɪŋ/' },
+      { en: 'delicious', zh: '美味的', phonetic: '/dɪˈlɪʃəs/' },
+      { en: 'hungry', zh: '饿的', phonetic: '/ˈhʌŋɡri/' },
+      { en: 'thirsty', zh: '渴的', phonetic: '/ˈθɜːrsti/' },
+      { en: 'tired', zh: '累的', phonetic: '/ˈtaɪərd/' },
+      { en: 'sick', zh: '生病的', phonetic: '/sɪk/' },
+      { en: 'angry', zh: '生气的', phonetic: '/ˈæŋɡri/' },
+      { en: 'excited', zh: '兴奋的', phonetic: '/ɪkˈsaɪtɪd/' },
+      { en: 'afraid', zh: '害怕的', phonetic: '/əˈfreɪd/' },
+      { en: 'brave', zh: '勇敢的', phonetic: '/breɪv/' },
+      { en: 'clever', zh: '聪明的', phonetic: '/ˈklevər/' },
+      { en: 'kind', zh: '善良的', phonetic: '/kaɪnd/' },
+      { en: 'lazy', zh: '懒惰的', phonetic: '/ˈleɪzi/' },
+      { en: 'polite', zh: '礼貌的', phonetic: '/pəˈlaɪt/' },
+    ]
+  },
+  {
+    id: 'preps', name: '介词连词', icon: '🔗',
+    words: [
+      { en: 'about', zh: '关于/大约', phonetic: '/əˈbaʊt/' },
+      { en: 'above', zh: '在...上方', phonetic: '/əˈbʌv/' },
+      { en: 'across', zh: '穿过', phonetic: '/əˈkrɒs/' },
+      { en: 'after', zh: '在...之后', phonetic: '/ˈæftər/' },
+      { en: 'before', zh: '在...之前', phonetic: '/bɪˈfɔːr/' },
+      { en: 'along', zh: '沿着', phonetic: '/əˈlɒŋ/' },
+      { en: 'around', zh: '围绕/大约', phonetic: '/əˈraʊnd/' },
+      { en: 'away', zh: '离开', phonetic: '/əˈweɪ/' },
+      { en: 'because', zh: '因为', phonetic: '/bɪˈkɒz/' },
+      { en: 'during', zh: '在...期间', phonetic: '/ˈdʊrɪŋ/' },
+      { en: 'except', zh: '除了', phonetic: '/ɪkˈsept/' },
+      { en: 'for', zh: '为了/给', phonetic: '/fɔːr/' },
+      { en: 'from', zh: '从/来自', phonetic: '/frʌm/' },
+      { en: 'into', zh: '进入', phonetic: '/ˈɪntə/' },
+      { en: 'near', zh: '在...附近', phonetic: '/nɪr/' },
+      { en: 'since', zh: '自从', phonetic: '/sɪns/' },
+      { en: 'than', zh: '比', phonetic: '/ðæn/' },
+      { en: 'through', zh: '通过', phonetic: '/θruː/' },
+      { en: 'until', zh: '直到', phonetic: '/ʌnˈtɪl/' },
+      { en: 'without', zh: '没有', phonetic: '/wɪˈðaʊt/' },
+    ]
+  },
+  // ================ 小学高年级 & 初中词汇 ================
+  {
+    id: 'time-dates', name: '时间与日期', icon: '📅',
+    words: [
+      { en: 'Monday', zh: '星期一', phonetic: '/ˈmʌndeɪ/' },
+      { en: 'Tuesday', zh: '星期二', phonetic: '/ˈtjuːzdeɪ/' },
+      { en: 'Wednesday', zh: '星期三', phonetic: '/ˈwenzdeɪ/' },
+      { en: 'Thursday', zh: '星期四', phonetic: '/ˈθɜːrzdeɪ/' },
+      { en: 'Friday', zh: '星期五', phonetic: '/ˈfraɪdeɪ/' },
+      { en: 'Saturday', zh: '星期六', phonetic: '/ˈsætərdeɪ/' },
+      { en: 'Sunday', zh: '星期日', phonetic: '/ˈsʌndeɪ/' },
+      { en: 'January', zh: '一月', phonetic: '/ˈdʒænjueri/' },
+      { en: 'February', zh: '二月', phonetic: '/ˈfebrueri/' },
+      { en: 'March', zh: '三月', phonetic: '/mɑːrtʃ/' },
+      { en: 'April', zh: '四月', phonetic: '/ˈeɪprəl/' },
+      { en: 'May', zh: '五月', phonetic: '/meɪ/' },
+      { en: 'June', zh: '六月', phonetic: '/dʒuːn/' },
+      { en: 'July', zh: '七月', phonetic: '/dʒuˈlaɪ/' },
+      { en: 'August', zh: '八月', phonetic: '/ˈɒɡəst/' },
+      { en: 'September', zh: '九月', phonetic: '/sepˈtembər/' },
+      { en: 'October', zh: '十月', phonetic: '/ɒkˈtoʊbər/' },
+      { en: 'November', zh: '十一月', phonetic: '/noʊˈvembər/' },
+      { en: 'December', zh: '十二月', phonetic: '/dɪˈsembər/' },
+      { en: 'season', zh: '季节', phonetic: '/ˈsiːzn/' },
+    ]
+  },
+  {
+    id: 'school', name: '学校与学科', icon: '🎒',
+    words: [
+      { en: 'classroom', zh: '教室', phonetic: '/ˈklæsruːm/' },
+      { en: 'teacher', zh: '老师', phonetic: '/ˈtiːtʃər/' },
+      { en: 'student', zh: '学生', phonetic: '/ˈstuːdnt/' },
+      { en: 'deskmate', zh: '同桌', phonetic: '/ˈdeskmeɪt/' },
+      { en: 'homework', zh: '作业', phonetic: '/ˈhoʊmwɜːrk/' },
+      { en: 'exam', zh: '考试', phonetic: '/ɪɡˈzæm/' },
+      { en: 'grade', zh: '年级/成绩', phonetic: '/ɡreɪd/' },
+      { en: 'lesson', zh: '课', phonetic: '/ˈlesn/' },
+      { en: 'English', zh: '英语', phonetic: '/ˈɪŋɡlɪʃ/' },
+      { en: 'Chinese', zh: '语文/中文', phonetic: '/ˌtʃaɪˈniːz/' },
+      { en: 'math', zh: '数学', phonetic: '/mæθ/' },
+      { en: 'science', zh: '科学', phonetic: '/ˈsaɪəns/' },
+      { en: 'history', zh: '历史', phonetic: '/ˈhɪstri/' },
+      { en: 'geography', zh: '地理', phonetic: '/dʒiˈɒɡrəfi/' },
+      { en: 'music', zh: '音乐', phonetic: '/ˈmjuːzɪk/' },
+      { en: 'art', zh: '美术', phonetic: '/ɑːrt/' },
+      { en: 'PE', zh: '体育', phonetic: '/piː iː/' },
+      { en: 'library', zh: '图书馆', phonetic: '/ˈlaɪbreri/' },
+      { en: 'playground', zh: '操场', phonetic: '/ˈpleɪɡraʊnd/' },
+      { en: 'dictionary', zh: '词典', phonetic: '/ˈdɪkʃəneri/' },
+    ]
+  },
+  {
+    id: 'jobs', name: '职业与身份', icon: '👨‍⚕️',
+    words: [
+      { en: 'doctor', zh: '医生', phonetic: '/ˈdɒktər/' },
+      { en: 'nurse', zh: '护士', phonetic: '/nɜːrs/' },
+      { en: 'pilot', zh: '飞行员', phonetic: '/ˈpaɪlət/' },
+      { en: 'driver', zh: '司机', phonetic: '/ˈdraɪvər/' },
+      { en: 'cook', zh: '厨师', phonetic: '/kʊk/' },
+      { en: 'farmer', zh: '农民', phonetic: '/ˈfɑːrmər/' },
+      { en: 'worker', zh: '工人', phonetic: '/ˈwɜːrkər/' },
+      { en: 'policeman', zh: '警察', phonetic: '/pəˈliːsmən/' },
+      { en: 'singer', zh: '歌手', phonetic: '/ˈsɪŋər/' },
+      { en: 'writer', zh: '作家', phonetic: '/ˈraɪtər/' },
+      { en: 'scientist', zh: '科学家', phonetic: '/ˈsaɪəntɪst/' },
+      { en: 'engineer', zh: '工程师', phonetic: '/ˌendʒɪˈnɪr/' },
+      { en: 'astronaut', zh: '宇航员', phonetic: '/ˈæstrənɔːt/' },
+      { en: 'soldier', zh: '士兵', phonetic: '/ˈsoʊldʒər/' },
+      { en: 'waiter', zh: '服务员', phonetic: '/ˈweɪtər/' },
+      { en: 'actress', zh: '女演员', phonetic: '/ˈæktrəs/' },
+      { en: 'manager', zh: '经理', phonetic: '/ˈmænɪdʒər/' },
+      { en: 'reporter', zh: '记者', phonetic: '/rɪˈpɔːrtər/' },
+      { en: 'coach', zh: '教练', phonetic: '/koʊtʃ/' },
+      { en: 'guard', zh: '保安', phonetic: '/ɡɑːrd/' },
+    ]
+  },
+  {
+    id: 'countries', name: '国家与城市', icon: '🌍',
+    words: [
+      { en: 'China', zh: '中国', phonetic: '/ˈtʃaɪnə/' },
+      { en: 'Japan', zh: '日本', phonetic: '/dʒəˈpæn/' },
+      { en: 'Korea', zh: '韩国', phonetic: '/kəˈriːə/' },
+      { en: 'India', zh: '印度', phonetic: '/ˈɪndiə/' },
+      { en: 'England', zh: '英格兰/英国', phonetic: '/ˈɪŋɡlənd/' },
+      { en: 'America', zh: '美国', phonetic: '/əˈmerɪkə/' },
+      { en: 'Canada', zh: '加拿大', phonetic: '/ˈkænədə/' },
+      { en: 'Australia', zh: '澳大利亚', phonetic: '/ɒˈstreɪliə/' },
+      { en: 'France', zh: '法国', phonetic: '/fræns/' },
+      { en: 'Germany', zh: '德国', phonetic: '/ˈdʒɜːrməni/' },
+      { en: 'Russia', zh: '俄罗斯', phonetic: '/ˈrʌʃə/' },
+      { en: 'Singapore', zh: '新加坡', phonetic: '/ˈsɪŋəpɔːr/' },
+      { en: 'London', zh: '伦敦', phonetic: '/ˈlʌndən/' },
+      { en: 'New York', zh: '纽约', phonetic: '/nuː jɔːrk/' },
+      { en: 'Paris', zh: '巴黎', phonetic: '/ˈpærɪs/' },
+      { en: 'Tokyo', zh: '东京', phonetic: '/ˈtoʊkioʊ/' },
+      { en: 'Sydney', zh: '悉尼', phonetic: '/ˈsɪdni/' },
+      { en: 'language', zh: '语言', phonetic: '/ˈlæŋɡwɪdʒ/' },
+      { en: 'world', zh: '世界', phonetic: '/wɜːrld/' },
+      { en: 'capital', zh: '首都', phonetic: '/ˈkæpɪtl/' },
+    ]
+  },
+  // ================ 中考核心词汇 ================
+  {
+    id: 'ms-core', name: '中考核心', icon: '🎯',
+    words: [
+      { en: 'ability', zh: '能力', phonetic: '/əˈbɪləti/' },
+      { en: 'accept', zh: '接受', phonetic: '/əkˈsept/' },
+      { en: 'achieve', zh: '实现/达到', phonetic: '/əˈtʃiːv/' },
+      { en: 'advice', zh: '建议', phonetic: '/ədˈvaɪs/' },
+      { en: 'afford', zh: '负担得起', phonetic: '/əˈfɔːrd/' },
+      { en: 'agree', zh: '同意', phonetic: '/əˈɡriː/' },
+      { en: 'allow', zh: '允许', phonetic: '/əˈlaʊ/' },
+      { en: 'appear', zh: '出现', phonetic: '/əˈpɪr/' },
+      { en: 'believe', zh: '相信', phonetic: '/bɪˈliːv/' },
+      { en: 'belong', zh: '属于', phonetic: '/bɪˈlɒŋ/' },
+      { en: 'choose', zh: '选择', phonetic: '/tʃuːz/' },
+      { en: 'collect', zh: '收集', phonetic: '/kəˈlekt/' },
+      { en: 'communicate', zh: '交流', phonetic: '/kəˈmjuːnɪkeɪt/' },
+      { en: 'compare', zh: '比较', phonetic: '/kəmˈper/' },
+      { en: 'complete', zh: '完成/完整的', phonetic: '/kəmˈpliːt/' },
+      { en: 'consider', zh: '考虑', phonetic: '/kənˈsɪdər/' },
+      { en: 'continue', zh: '继续', phonetic: '/kənˈtɪnjuː/' },
+      { en: 'decide', zh: '决定', phonetic: '/dɪˈsaɪd/' },
+      { en: 'describe', zh: '描述', phonetic: '/dɪˈskraɪb/' },
+      { en: 'develop', zh: '发展', phonetic: '/dɪˈveləp/' },
+      { en: 'discover', zh: '发现', phonetic: '/dɪˈskʌvər/' },
+      { en: 'discuss', zh: '讨论', phonetic: '/dɪˈskʌs/' },
+      { en: 'encourage', zh: '鼓励', phonetic: '/ɪnˈkɜːrɪdʒ/' },
+      { en: 'enjoy', zh: '享受', phonetic: '/ɪnˈdʒɔɪ/' },
+      { en: 'expect', zh: '期待', phonetic: '/ɪkˈspekt/' },
+      { en: 'experience', zh: '经验/经历', phonetic: '/ɪkˈspɪriəns/' },
+      { en: 'improve', zh: '提高', phonetic: '/ɪmˈpruːv/' },
+      { en: 'include', zh: '包括', phonetic: '/ɪnˈkluːd/' },
+      { en: 'introduce', zh: '介绍', phonetic: '/ˌɪntrəˈdjuːs/' },
+      { en: 'practice', zh: '练习', phonetic: '/ˈpræktɪs/' },
+    ]
+  }
+];
+
+// 短语数据：按场景分类
+const PHRASE_DATA = [
+  {
+    id: 'greetings', name: '问候', icon: '👋',
+    phrases: [
+      { en: 'Good morning!', zh: '早上好！' },
+      { en: 'Good afternoon!', zh: '下午好！' },
+      { en: 'Good evening!', zh: '晚上好！' },
+      { en: 'How are you?', zh: '你好吗？' },
+      { en: "I'm fine, thank you.", zh: '我很好，谢谢。' },
+      { en: 'Nice to meet you!', zh: '很高兴认识你！' },
+      { en: 'Long time no see!', zh: '好久不见！' },
+      { en: 'See you tomorrow!', zh: '明天见！' },
+    ]
+  },
+  {
+    id: 'shopping', name: '购物', icon: '🛒',
+    phrases: [
+      { en: 'How much is this?', zh: '这个多少钱？' },
+      { en: 'Can I try it on?', zh: '我可以试穿吗？' },
+      { en: 'Do you have a smaller size?', zh: '有更小的尺寸吗？' },
+      { en: "I'll take it.", zh: '我买了。' },
+      { en: 'Is there a discount?', zh: '有折扣吗？' },
+      { en: 'Where is the fitting room?', zh: '试衣间在哪里？' },
+      { en: 'Can I pay by card?', zh: '可以刷卡吗？' },
+    ]
+  },
+  {
+    id: 'restaurant', name: '餐厅', icon: '🍽️',
+    phrases: [
+      { en: 'A table for two, please.', zh: '请给我两人桌。' },
+      { en: 'Can I see the menu?', zh: '可以看下菜单吗？' },
+      { en: "I'd like to order...", zh: '我想点...' },
+      { en: 'What do you recommend?', zh: '你有什么推荐？' },
+      { en: 'This is delicious!', zh: '这个真好吃！' },
+      { en: 'Check, please.', zh: '买单。' },
+      { en: 'Could I have some water?', zh: '能给我一些水吗？' },
+    ]
+  },
+  {
+    id: 'directions', name: '问路', icon: '🗺️',
+    phrases: [
+      { en: 'Excuse me, where is...?', zh: '打扰一下，请问...在哪里？' },
+      { en: 'How do I get to...?', zh: '我怎么去...？' },
+      { en: 'Go straight ahead.', zh: '直走。' },
+      { en: 'Turn left / right.', zh: '左转 / 右转。' },
+      { en: 'It is next to the bank.', zh: '它在银行旁边。' },
+      { en: 'How far is it from here?', zh: '离这里有多远？' },
+    ]
+  },
+  {
+    id: 'travel', name: '旅行', icon: '✈️',
+    phrases: [
+      { en: 'Where is the airport?', zh: '机场在哪里？' },
+      { en: 'I need a taxi.', zh: '我需要一辆出租车。' },
+      { en: 'How much is the ticket?', zh: '票多少钱？' },
+      { en: 'I want to book a room.', zh: '我想预订一个房间。' },
+      { en: 'What time does it leave?', zh: '什么时候出发？' },
+      { en: 'Can I have a window seat?', zh: '可以给我靠窗的座位吗？' },
+    ]
+  },
+  {
+    id: 'daily', name: '日常交流', icon: '💬',
+    phrases: [
+      { en: 'What time is it?', zh: '几点了？' },
+      { en: 'I like it very much.', zh: '我非常喜欢它。' },
+      { en: 'I do not understand.', zh: '我不明白。' },
+      { en: 'Please speak slowly.', zh: '请说慢一点。' },
+      { en: 'Can you help me?', zh: '你能帮我吗？' },
+      { en: 'I am sorry, I am late.', zh: '对不起，我迟到了。' },
+    ]
+  },
+  {
+    id: 'classroom', name: '课堂用语', icon: '🏫',
+    phrases: [
+      { en: 'Open your book.', zh: '打开你的书。' },
+      { en: 'Close your book.', zh: '合上书。' },
+      { en: 'Stand up, please.', zh: '请起立。' },
+      { en: 'Sit down, please.', zh: '请坐下。' },
+      { en: 'Listen to me, please.', zh: '请听我说。' },
+      { en: 'Read after me.', zh: '跟我读。' },
+      { en: 'Write it down.', zh: '把它写下来。' },
+      { en: 'Hand in your homework.', zh: '交作业。' },
+    ]
+  },
+  {
+    id: 'school-life', name: '学校生活', icon: '🎒',
+    phrases: [
+      { en: 'What class do you have?', zh: '你们有什么课？' },
+      { en: 'I have English class today.', zh: '我今天有英语课。' },
+      { en: 'The bell is ringing.', zh: '铃响了。' },
+      { en: 'Let us have a break.', zh: '我们休息一下吧。' },
+      { en: 'I like playing basketball.', zh: '我喜欢打篮球。' },
+      { en: 'We have a test next week.', zh: '我们下周有个考试。' },
+      { en: 'Can I borrow your pen?', zh: '我能借一下你的笔吗？' },
+    ]
+  },
+  {
+    id: 'opinions', name: '表达观点', icon: '💡',
+    phrases: [
+      { en: 'I think it is a good idea.', zh: '我觉得这是个好主意。' },
+      { en: 'In my opinion...', zh: '在我看来...' },
+      { en: 'I agree with you.', zh: '我同意你的看法。' },
+      { en: 'I do not think so.', zh: '我不这么认为。' },
+      { en: 'That sounds great!', zh: '听起来很棒！' },
+      { en: 'What do you think?', zh: '你怎么看？' },
+    ]
+  }
+];
+
+// ============================================================
+//   PHONICS DATA - 自然拼读规则
+//   ============================================================
+const PHONICS_DATA = [
+  {
+    id: 'short-vowels', name: '短元音', icon: '🔊',
+    desc: '短元音是英语中最基础的发音，每个元音字母在闭音节中发短音。',
+    rules: [
+      { pattern: 'a', sound: '/æ/', examples: ['cat', 'bag', 'map', 'hat', 'apple'], desc: '字母 a 在闭音节中读 /æ/' },
+      { pattern: 'e', sound: '/e/', examples: ['bed', 'pen', 'red', 'leg', 'egg'], desc: '字母 e 在闭音节中读 /e/' },
+      { pattern: 'i', sound: '/ɪ/', examples: ['pig', 'big', 'sit', 'milk', 'fish'], desc: '字母 i 在闭音节中读 /ɪ/' },
+      { pattern: 'o', sound: '/ɒ/', examples: ['dog', 'box', 'hot', 'frog', 'clock'], desc: '字母 o 在闭音节中读 /ɒ/' },
+      { pattern: 'u', sound: '/ʌ/', examples: ['bus', 'cup', 'sun', 'duck', 'jump'], desc: '字母 u 在闭音节中读 /ʌ/' },
+    ]
+  },
+  {
+    id: 'long-vowels', name: '长元音', icon: '🔊',
+    desc: '长元音就是"字母本音"，通常在开音节或特定字母组合中出现。',
+    rules: [
+      { pattern: 'a_e', sound: '/eɪ/', examples: ['cake', 'name', 'lake', 'make', 'late'], desc: 'a_e 组合，a 发字母本音 /eɪ/' },
+      { pattern: 'i_e', sound: '/aɪ/', examples: ['kite', 'five', 'ride', 'time', 'nice'], desc: 'i_e 组合，i 发字母本音 /aɪ/' },
+      { pattern: 'o_e', sound: '/oʊ/', examples: ['home', 'nose', 'rose', 'hope', 'note'], desc: 'o_e 组合，o 发字母本音 /oʊ/' },
+      { pattern: 'u_e', sound: '/juː/', examples: ['cute', 'mule', 'tube', 'huge', 'cube'], desc: 'u_e 组合，u 发字母本音 /juː/' },
+      { pattern: 'ai/ay', sound: '/eɪ/', examples: ['rain', 'train', 'day', 'play', 'wait'], desc: 'ai/ay 组合发 /eɪ/' },
+      { pattern: 'ee/ea', sound: '/iː/', examples: ['tree', 'green', 'eat', 'read', 'sea'], desc: 'ee/ea 组合发 /iː/' },
+      { pattern: 'oa/ow', sound: '/oʊ/', examples: ['boat', 'coat', 'snow', 'slow', 'road'], desc: 'oa/ow 组合发 /oʊ/' },
+    ]
+  },
+  {
+    id: 'consonant-blends', name: '辅音连缀', icon: '🔊',
+    desc: '两个或三个辅音连在一起，每个辅音都发自己的音。',
+    rules: [
+      { pattern: 'bl-', sound: '/bl/', examples: ['black', 'blue', 'block', 'blow', 'blank'], desc: 'bl- 发 /bl/ 音' },
+      { pattern: 'cl-', sound: '/kl/', examples: ['clock', 'class', 'clean', 'climb', 'cloud'], desc: 'cl- 发 /kl/ 音' },
+      { pattern: 'fl-', sound: '/fl/', examples: ['flag', 'flower', 'fly', 'floor', 'flute'], desc: 'fl- 发 /fl/ 音' },
+      { pattern: 'gl-', sound: '/gl/', examples: ['glass', 'glad', 'glove', 'glue', 'globe'], desc: 'gl- 发 /gl/ 音' },
+      { pattern: 'pl-', sound: '/pl/', examples: ['play', 'plate', 'plant', 'plane', 'please'], desc: 'pl- 发 /pl/ 音' },
+      { pattern: 'br-', sound: '/br/', examples: ['bread', 'brown', 'bridge', 'break', 'bright'], desc: 'br- 发 /br/ 音' },
+      { pattern: 'cr-', sound: '/kr/', examples: ['cry', 'crab', 'cross', 'cream', 'crayon'], desc: 'cr- 发 /kr/ 音' },
+      { pattern: 'dr-', sound: '/dr/', examples: ['dress', 'drink', 'draw', 'dream', 'drive'], desc: 'dr- 发 /dr/ 音' },
+      { pattern: 'fr-', sound: '/fr/', examples: ['frog', 'from', 'front', 'fresh', 'frame'], desc: 'fr- 发 /fr/ 音' },
+      { pattern: 'gr-', sound: '/ɡr/', examples: ['green', 'grass', 'great', 'grape', 'grow'], desc: 'gr- 发 /gr/ 音' },
+      { pattern: 'st-', sound: '/st/', examples: ['star', 'stop', 'stand', 'stone', 'store'], desc: 'st- 发 /st/ 音' },
+      { pattern: 'sp-', sound: '/sp/', examples: ['sport', 'spell', 'space', 'speak', 'spend'], desc: 'sp- 发 /sp/ 音' },
+    ]
+  },
+  {
+    id: 'digraphs', name: '复合辅音', icon: '🔊',
+    desc: '两个字母组合在一起发一个全新的音。',
+    rules: [
+      { pattern: 'sh', sound: '/ʃ/', examples: ['ship', 'fish', 'shop', 'shoe', 'short'], desc: 'sh 发 /ʃ/，类似中文"嘘"的声母' },
+      { pattern: 'ch', sound: '/tʃ/', examples: ['chair', 'chicken', 'china', 'lunch', 'catch'], desc: 'ch 发 /tʃ/，类似"吃"的声母' },
+      { pattern: 'th', sound: '/θ/', examples: ['three', 'thin', 'think', 'tooth', 'mouth'], desc: 'th 发 /θ/，舌尖轻咬发音' },
+      { pattern: 'th', sound: '/ð/', examples: ['this', 'that', 'the', 'mother', 'weather'], desc: 'th 发 /ð/，浊音，声带振动' },
+      { pattern: 'wh', sound: '/w/', examples: ['what', 'white', 'when', 'wheat', 'whale'], desc: 'wh 通常发 /w/ 音' },
+      { pattern: 'ph', sound: '/f/', examples: ['phone', 'photo', 'dolphin', 'elephant', 'alphabet'], desc: 'ph 发 /f/ 音' },
+      { pattern: 'ng', sound: '/ŋ/', examples: ['long', 'song', 'king', 'thing', 'morning'], desc: 'ng 发 /ŋ/，鼻音' },
+      { pattern: 'ck', sound: '/k/', examples: ['duck', 'truck', 'clock', 'black', 'chicken'], desc: 'ck 在词尾发 /k/ 音' },
+    ]
+  },
+  {
+    id: 'special-rules', name: '特殊规则', icon: '🔊',
+    desc: '一些需要特别记忆的拼读规则。',
+    rules: [
+      { pattern: 'silent e', sound: '—', examples: ['make', 'like', 'home', 'cute', 'name'], desc: '词尾的 e 不发音，但让前面的元音发长音' },
+      { pattern: 'oo', sound: '/uː/', examples: ['moon', 'food', 'school', 'cool', 'spoon'], desc: 'oo 常发长音 /uː/' },
+      { pattern: 'oo', sound: '/ʊ/', examples: ['book', 'look', 'good', 'foot', 'cook'], desc: 'oo 有时也发短音 /ʊ/' },
+      { pattern: 'ou/ow', sound: '/aʊ/', examples: ['house', 'mouse', 'cow', 'brown', 'flower'], desc: 'ou/ow 发 /aʊ/，类似"奥"音' },
+      { pattern: 'oi/oy', sound: '/ɔɪ/', examples: ['oil', 'coin', 'boy', 'toy', 'voice'], desc: 'oi/oy 发 /ɔɪ/，类似"奥一"连读' },
+      { pattern: 'ar', sound: '/ɑːr/', examples: ['car', 'star', 'farm', 'garden', 'party'], desc: 'ar 发 /ɑːr/ 音' },
+      { pattern: 'er/ir/ur', sound: '/ɜːr/', examples: ['her', 'bird', 'nurse', 'teacher', 'girl'], desc: 'er/ir/ur 都发 /ɜːr/ 音' },
+      { pattern: 'or', sound: '/ɔːr/', examples: ['for', 'born', 'short', 'horse', 'morning'], desc: 'or 通常发 /ɔːr/ 音' },
+      { pattern: 'soft c', sound: '/s/', examples: ['city', 'circle', 'cent', 'rice', 'nice'], desc: 'c 在 e/i/y 前发 /s/ (软音)' },
+      { pattern: 'soft g', sound: '/dʒ/', examples: ['page', 'orange', 'giant', 'gym', 'age'], desc: 'g 在 e/i/y 前常发 /dʒ/ (软音)' },
+    ]
+  }
+];
+
+// ============================================================
+//   GRAMMAR DATA - 英语语法
+//   ============================================================
+const GRAMMAR_DATA = [
+  {
+    id: 'parts-of-speech', name: '词性', icon: '📝',
+    desc: '词性是指单词在语法上的分类，不同词性在句子中担任不同的成分。',
+    topics: [
+      {
+        title: '名词 (Noun)',
+        explanation: '表示人、事物、地点、概念的名称。可数名词有单复数变化。',
+        examples: ['book → books', 'child → children', 'water (不可数)', 'China → 专有名词']
+      },
+      {
+        title: '代词 (Pronoun)',
+        explanation: '用来代替名词的词，避免重复。有人称、物主、反身等分类。',
+        examples: ['I / me / my / mine', 'he / him / his', 'she / her / hers', 'they / them / their']
+      },
+      {
+        title: '动词 (Verb)',
+        explanation: '表示动作或状态。有时态、语态、语气的变化，是句子的核心。',
+        examples: ['I eat apples.', 'She eats apples.', 'He ate apples.', 'She is eating.']
+      },
+      {
+        title: '形容词 (Adjective)',
+        explanation: '用来修饰名词，说明人或事物的特征。放在名词前或be动词后。',
+        examples: ['a big house', 'She is beautiful.', 'This book is interesting.']
+      },
+      {
+        title: '副词 (Adverb)',
+        explanation: '修饰动词、形容词或其他副词，表示时间、地点、方式、程度等。',
+        examples: ['run fast', 'very beautiful', 'She sings well.', 'I often read books.']
+      },
+      {
+        title: '介词 (Preposition)',
+        explanation: '用在名词或代词前，表示方向、位置、时间等关系。',
+        examples: ['in the room', 'on the desk', 'at 7 o\'clock', 'go to school']
+      },
+      {
+        title: '连词 (Conjunction)',
+        explanation: '连接单词、短语或句子的词。用于表示并列、转折、因果等关系。',
+        examples: ['you and me', 'but I like it', 'because I\'m happy', 'when she comes']
+      },
+      {
+        title: '冠词 (Article)',
+        explanation: '用在名词前，帮助说明名词的含义。分为不定冠词(a/an)和定冠词(the)。',
+        examples: ['a book (泛指)', 'an apple (元音前)', 'the sun (独一无二)', 'the book I read (特指)']
+      },
+      {
+        title: '数词 (Numeral)',
+        explanation: '表示数量或顺序。基数词表示数量，序数词表示顺序。',
+        examples: ['one / first', 'two / second', 'three / third', 'five / fifth']
+      },
+    ]
+  },
+  {
+    id: 'tenses', name: '时态', icon: '⏰',
+    desc: '时态表示动作发生的时间与状态。英语中共有16种时态，中小学阶段需掌握8种。',
+    topics: [
+      {
+        title: '一般现在时 (Simple Present)',
+        structure: '主语 + 动词原形 / 动词三单',
+        explanation: '表示经常发生的动作、习惯或客观事实。主语为三单时动词加-s/-es。',
+        examples: ['I get up at 7 every day.', 'She likes apples.', 'The sun rises in the east.']
+      },
+      {
+        title: '一般过去时 (Simple Past)',
+        structure: '主语 + 动词过去式',
+        explanation: '表示过去某个时间发生的动作或存在的状态。动词用过去式。',
+        examples: ['I went to the park yesterday.', 'She was happy.', 'They played football.']
+      },
+      {
+        title: '一般将来时 (Simple Future)',
+        structure: '主语 + will + 动词原形 / be going to + 动词原形',
+        explanation: '表示将要发生的动作或打算。will 表预测，be going to 表计划。',
+        examples: ['I will go to Beijing tomorrow.', 'It is going to rain.', 'We are going to have a test.']
+      },
+      {
+        title: '现在进行时 (Present Continuous)',
+        structure: '主语 + am/is/are + 现在分词(-ing)',
+        explanation: '表示现在正在进行的动作。常与 now, look, listen 等连用。',
+        examples: ['I am reading a book now.', 'She is singing.', 'They are playing basketball.']
+      },
+      {
+        title: '过去进行时 (Past Continuous)',
+        structure: '主语 + was/were + 现在分词(-ing)',
+        explanation: '表示过去某个时间正在进行的动作。常与 when/while 连用。',
+        examples: ['I was sleeping when you called.', 'She was cooking at 6 pm.', 'They were playing while I was working.']
+      },
+      {
+        title: '现在完成时 (Present Perfect)',
+        structure: '主语 + have/has + 过去分词',
+        explanation: '表示过去发生的动作对现在有影响，或从过去持续到现在的动作。',
+        examples: ['I have finished my homework.', 'She has been to Beijing.', 'They have lived here for 5 years.']
+      },
+      {
+        title: '过去完成时 (Past Perfect)',
+        structure: '主语 + had + 过去分词',
+        explanation: '表示在过去某个动作之前已经完成的动作，即"过去的过去"。',
+        examples: ['I had eaten breakfast before I went to school.', 'She had finished when I arrived.']
+      },
+      {
+        title: '过去将来时 (Past Future)',
+        structure: '主语 + would + 动词原形',
+        explanation: '表示从过去某个时间看将要发生的动作。常用于宾语从句中。',
+        examples: ['He said he would come.', 'I knew she would be late.', 'They told me they would help.']
+      },
+    ]
+  },
+  {
+    id: 'sentence-types', name: '句子类型', icon: '📐',
+    desc: '英语句子按用途分为陈述句、疑问句、祈使句和感叹句。',
+    topics: [
+      {
+        title: '陈述句 (Declarative)',
+        explanation: '用来陈述事实或表达观点的句子。肯定句和否定句都属于陈述句。',
+        examples: ['I am a student.', 'She does not like coffee.', 'They went to the park yesterday.']
+      },
+      {
+        title: '一般疑问句 (Yes/No Question)',
+        structure: 'be/助动词/情态动词 + 主语 + ...?',
+        explanation: '用 Yes 或 No 回答的疑问句。将be动词、助动词或情态动词提到主语前。',
+        examples: ['Are you a student? — Yes, I am.', 'Do you like apples? — No, I don\'t.', 'Can he swim? — Yes, he can.']
+      },
+      {
+        title: '特殊疑问句 (Wh- Question)',
+        structure: '疑问词 + 一般疑问句?',
+        explanation: '用 What/Who/Where/When/Why/How 等疑问词提问，不能简单地用Yes/No回答。',
+        examples: ['What is your name?', 'Where do you live?', 'How old are you?', 'Why are you late?']
+      },
+      {
+        title: '选择疑问句 (Alternative Question)',
+        explanation: '提供两个或多个选项让对方选择的疑问句，用 or 连接选项。',
+        examples: ['Do you like tea or coffee?', 'Is it red or blue?', 'Will you go by bus or by train?']
+      },
+      {
+        title: '反意疑问句 (Tag Question)',
+        structure: '陈述句 + 简短的附加问句?',
+        explanation: '在陈述句后加一个简短的问句来确认。前肯后否，前否后肯。',
+        examples: ['You are a student, aren\'t you?', 'She doesn\'t like tea, does she?', 'They went home, didn\'t they?']
+      },
+      {
+        title: '祈使句 (Imperative)',
+        explanation: '表示请求、命令、建议等的句子。通常以动词原形开头，主语 you 常省略。',
+        examples: ['Open the door, please.', 'Don\'t be late.', 'Let\'s go!', 'Be quiet.']
+      },
+      {
+        title: '感叹句 (Exclamatory)',
+        structure: 'What (+ a/an) + 形容词 + 名词 + 主语 + 谓语! / How + 形容词/副词 + 主语 + 谓语!',
+        explanation: '用来表达强烈情感的句子。用 what 或 how 引导。',
+        examples: ['What a beautiful flower!', 'What nice weather!', 'How fast he runs!', 'How lovely!']
+      },
+    ]
+  },
+  {
+    id: 'key-points', name: '关键语法点', icon: '🎯',
+    desc: '中小学阶段需要重点掌握的核心语法知识点。',
+    topics: [
+      {
+        title: '名词单复数',
+        explanation: '可数名词有单数和复数形式。一般加-s，以s/x/sh/ch结尾加-es，辅音+y变y为i加-es。不规则变化需要特别记忆。',
+        examples: ['book → books', 'box → boxes', 'baby → babies', 'child → children', 'foot → feet']
+      },
+      {
+        title: '形容词比较级与最高级',
+        structure: '比较级: 形容词-er / more + 形容词; 最高级: the + 形容词-est / the most + 形容词',
+        explanation: '比较级用于两者比较，最高级用于三者及以上比较。',
+        examples: ['tall → taller → the tallest', 'beautiful → more beautiful → the most beautiful', 'good → better → the best']
+      },
+      {
+        title: '被动语态 (Passive Voice)',
+        structure: '主语 + be + 过去分词 (+ by ...)',
+        explanation: '当动作的承受者比执行者更重要时使用被动语态。各时态的变化体现在be动词上。',
+        examples: ['The cake was eaten by Tom.', 'The house is being built.', 'English is spoken all over the world.']
+      },
+      {
+        title: 'There be 句型',
+        structure: 'There is/are + 名词 + 地点状语',
+        explanation: '表示"某处有某物"。be动词的单复数取决于后面第一个名词（就近原则）。',
+        examples: ['There is a book on the desk.', 'There are many students in the classroom.', 'There is a pen and two books.']
+      },
+      {
+        title: '宾语从句',
+        structure: '主句 + that/if/whether/疑问词 + 从句',
+        explanation: '用一个完整的句子作主句的宾语。注意从句要用陈述句语序。',
+        examples: ['I think that he is right.', 'She asked if I was happy.', 'I don\'t know where he lives.']
+      },
+      {
+        title: '状语从句',
+        explanation: '用连词连接主句和从句，表示时间、原因、条件、让步等关系。',
+        examples: ['When I came in, she was reading.', 'If it rains, we will stay at home.', 'Because he was tired, he went to bed early.']
+      },
+      {
+        title: '定语从句',
+        structure: '先行词 + 关系代词(who/which/that) + 从句',
+        explanation: '用一个句子来修饰名词或代词。who 指人，which 指物，that 人/物都可。',
+        examples: ['The boy who is singing is my brother.', 'The book which I read is interesting.', 'This is the best movie that I have seen.']
+      },
+      {
+        title: '动词不定式 (Infinitive)',
+        structure: 'to + 动词原形',
+        explanation: '不定式可以作主语、宾语、定语、状语等。是中考的重要考点。',
+        examples: ['I want to go home.', 'It is important to study hard.', 'She came to help me.', 'I have something to say.']
+      },
+    ]
+  }
+];
+
+// 每日一句
+const DAILY_MOTIVATIONS = [
+  'Practice makes perfect. — 熟能生巧。',
+  'Where there is a will, there is a way. — 有志者，事竟成。',
+  'Actions speak louder than words. — 行动胜于空谈。',
+  'Every little helps. — 积少成多。',
+  'Never give up! — 永不放弃！',
+  'Learning is a journey, not a destination. — 学习是旅程，不是终点。',
+  'Rome was not built in a day. — 罗马不是一天建成的。',
+  'Knowledge is power. — 知识就是力量。',
+  'The early bird catches the worm. — 早起的鸟儿有虫吃。',
+  'Well begun is half done. — 好的开始是成功的一半。',
+];
+
+/* ============================================================
+   STATE - 应用状态
+   ============================================================ */
+const STATE = {
+  currentPage: 'home',
+  wordCategory: null,
+  phraseScene: null,
+  phonicsCategory: null,
+  grammarCategory: null,
+  theme: localStorage.getItem('studyEnglish_theme') || 'light',
+  kidMode: localStorage.getItem('studyEnglish_kidMode') === 'true',
+  // 游戏状态
+  memory: { cards: [], flipped: [], matched: [], score: 0, locked: false, pairs: 0 },
+  popGame: { bubbles: [], score: 0, lives: 3, active: false, question: '', answer: '' },
+  // 练习状态
+  exercise: {
+    type: null,         // 'choice-en', 'choice-zh', 'spell', 'fill'
+    questions: [],
+    current: 0,
+    answers: [],        // 用户答案
+    results: [],        // true/false
+    completed: false,
+  },
+};
+
+// 学习记录 (localStorage)
+function getRecord() {
+  try {
+    const raw = localStorage.getItem('studyEnglish_record');
+    if (raw) return JSON.parse(raw);
+  } catch(e) { /* ignore */ }
+  return { starred: {}, mastered: {}, exerciseHistory: [], dailyStats: {}, lastDate: '', stars: 0, level: 1, gameHighScores: {} };
+}
+
+function saveRecord(r) {
+  localStorage.setItem('studyEnglish_record', JSON.stringify(r));
+}
+
+function initDailyStat(r) {
+  const today = new Date().toISOString().slice(0,10);
+  if (r.lastDate !== today) {
+    if (!r.dailyStats[today]) r.dailyStats[today] = { wordsReviewed: 0, exercisesDone: 0, correct: 0, total: 0 };
+    r.lastDate = today;
+  }
+  return r;
+}
+
+/* ============================================================
+   SPEECH - 发音 (Web Speech API)
+   ============================================================ */
+function speak(text, lang = 'en-US') {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.85;
+  u.pitch = 1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   KID MODE - 幼儿图片模式（不识汉字也能学）
+   ============================================================ */
+
+// 350+ 单词 → emoji 映射表
+const EMOJI_MAP = {
+  // === 基础词汇 ===
+  'hello': '👋', 'goodbye': '👋', 'yes': '👍', 'no': '❌', 'please': '🙏',
+  'thank you': '🙏', 'sorry': '😔', 'help': '🆘', 'okay': '👌', 'good': '👍',
+  'bad': '👎', 'big': '🐘', 'small': '🐭', 'new': '🆕', 'old': '👴',
+  // === 食物 ===
+  'water': '💧', 'milk': '🥛', 'bread': '🍞', 'rice': '🍚', 'egg': '🥚',
+  'apple': '🍎', 'banana': '🍌', 'orange': '🍊', 'chicken': '🍗', 'fish': '🐟',
+  'coffee': '☕', 'tea': '🫖', 'sugar': '🍬', 'salt': '🧂', 'cake': '🎂',
+  // === 动物 ===
+  'cat': '🐱', 'dog': '🐶', 'bird': '🐦', 'horse': '🐴', 'pig': '🐷',
+  'rabbit': '🐰', 'bear': '🐻', 'elephant': '🐘', 'monkey': '🐵', 'tiger': '🐯',
+  'lion': '🦁', 'sheep': '🐑', 'duck': '🦆', 'cow': '🐮',
+  // === 颜色 ===
+  'red': '🔴', 'blue': '🔵', 'green': '🟢', 'yellow': '🟡', 'white': '⚪',
+  'black': '⚫', 'pink': '🩷', 'purple': '🟣', 'gray': '🌫️',
+  'circle': '⭕', 'square': '⬜', 'triangle': '🔺',
+  // === 数字 ===
+  'one': '1️⃣', 'two': '2️⃣', 'three': '3️⃣', 'four': '4️⃣', 'five': '5️⃣',
+  'six': '6️⃣', 'seven': '7️⃣', 'eight': '8️⃣', 'nine': '9️⃣', 'ten': '🔟',
+  // === 家庭 ===
+  'mother': '👩', 'father': '👨', 'sister': '👧', 'brother': '👦', 'baby': '👶',
+  'grandma': '👵', 'grandpa': '👴', 'friend': '🤝', 'teacher': '👩‍🏫',
+  'student': '🧑‍🎓', 'boy': '👦', 'girl': '👧',
+  // === 天气 ===
+  'sun': '☀️', 'moon': '🌙', 'star': '⭐', 'rain': '🌧️', 'snow': '❄️',
+  'wind': '💨', 'cloud': '☁️', 'hot': '🌡️', 'cold': '🥶', 'warm': '☀️',
+  'tree': '🌳', 'flower': '🌸',
+  // === 身体 ===
+  'head': '👤', 'hair': '💇', 'eye': '👁️', 'ear': '👂', 'nose': '👃',
+  'mouth': '👄', 'hand': '✋', 'foot': '🦶', 'arm': '💪', 'leg': '🦵',
+  // === 日常 ===
+  'book': '📖', 'pen': '✏️', 'phone': '📱', 'key': '🔑', 'door': '🚪',
+  'window': '🪟', 'chair': '🪑', 'table': '🧮', 'bed': '🛏️', 'clock': '🕐',
+  // === 初级基础 ===
+  'i': '👤', 'you': '👉', 'he': '👦', 'she': '👧', 'it': '🎯', 'we': '👥',
+  'they': '👥', 'my': '🤚', 'your': '👉', 'name': '📛', 'like': '❤️',
+  'have': '✅', 'want': '🫴', 'can': '💪', 'go': '🚶', 'come': '🚶',
+  'see': '👁️', 'look': '👀', 'play': '🎮', 'run': '🏃', 'sit': '🪑',
+  'stand': '🧍', 'eat': '🍽️', 'drink': '🥤', 'sleep': '😴', 'home': '🏠',
+  'school': '🏫', 'happy': '😊', 'sad': '😢', 'beautiful': '🌸',
+  // === 初级进阶 ===
+  'down': '⬇️', 'up': '⬆️', 'in': '📥', 'on': '📤', 'under': '⬇️',
+  'behind': '⬅️', 'next to': '👉', 'between': '↔️',
+  'today': '📅', 'tomorrow': '📅', 'yesterday': '📅', 'now': '⏰',
+  'always': '🔄', 'often': '🔁', 'sometimes': '🔄', 'never': '🚫',
+  'here': '📍', 'there': '📍', 'every': '🔁', 'all': '💯',
+  'some': '🔹', 'many': '💯', 'much': '💯', 'very': '✨',
+  'too': '➕', 'also': '➕', 'only': '1️⃣', 'really': '💯', 'so': '🙂', 'but': '🔄',
+  // === 动作动词 ===
+  'walk': '🚶', 'jump': '🤸', 'swim': '🏊', 'fly': '✈️', 'sing': '🎤',
+  'dance': '💃', 'draw': '🎨', 'write': '✍️', 'read': '📖', 'listen': '👂',
+  'speak': '🗣️', 'tell': '🗣️', 'ask': '❓', 'answer': '💬', 'give': '🎁',
+  'take': '✋', 'make': '🔧', 'put': '📥', 'find': '🔍', 'keep': '📦',
+  'begin': '🏁', 'finish': '🏁', 'remember': '🧠', 'forget': '💭', 'learn': '📚',
+  // === 形容词 ===
+  'fast': '🏃‍♂️', 'slow': '🐢', 'tall': '📏', 'short': '📏', 'long': '📏',
+  'clean': '🧹', 'dirty': '💩', 'easy': '😊', 'difficult': '🤔',
+  'important': '⭐', 'interesting': '🤩', 'boring': '😴', 'delicious': '😋',
+  'hungry': '🍽️', 'thirsty': '🥤', 'tired': '😴', 'sick': '🤒',
+  'angry': '😡', 'excited': '🤩', 'afraid': '😨', 'brave': '🦁',
+  'clever': '🧠', 'kind': '😇', 'lazy': '🦥', 'polite': '🙇',
+  // === 介词连词 ===
+  'about': '📋', 'above': '⬆️', 'across': '↔️', 'after': '⏩',
+  'before': '⏪', 'along': '➡️', 'around': '🔄', 'away': '🚶',
+  'because': '🤔', 'during': '⏳', 'except': '🚫', 'for': '🎯',
+  'from': '📤', 'into': '📥', 'near': '📍', 'since': '⏰',
+  'than': '⚖️', 'through': '🚪', 'until': '⏳', 'without': '❌',
+  // === 时间日期 ===
+  'monday': '📅', 'tuesday': '📅', 'wednesday': '📅', 'thursday': '📅',
+  'friday': '📅', 'saturday': '📅', 'sunday': '📅',
+  'january': '❄️', 'february': '❄️', 'march': '🌸', 'april': '🌧️',
+  'may': '🌸', 'june': '☀️', 'july': '☀️', 'august': '☀️',
+  'september': '🍂', 'october': '🍂', 'november': '🍂', 'december': '❄️',
+  'season': '🌍',
+  // === 学校 ===
+  'classroom': '🏫', 'deskmate': '🧑‍🤝‍🧑', 'homework': '📝', 'exam': '📝',
+  'grade': '📊', 'lesson': '📖', 'english': '🔤', 'chinese': '🀄',
+  'math': '🔢', 'science': '🔬', 'history': '📜', 'geography': '🌍',
+  'music': '🎵', 'art': '🎨', 'pe': '🏃',
+  'library': '📚', 'playground': '🛝', 'dictionary': '📕',
+  // === 职业 ===
+  'doctor': '👨‍⚕️', 'nurse': '👩‍⚕️', 'pilot': '👨‍✈️', 'driver': '🚗',
+  'cook': '👨‍🍳', 'farmer': '👨‍🌾', 'worker': '👷', 'policeman': '👮',
+  'singer': '🎤', 'writer': '✍️', 'scientist': '🔬', 'engineer': '🔧',
+  'astronaut': '🧑‍🚀', 'soldier': '🪖', 'waiter': '🧑‍💼',
+  'actress': '🎭', 'manager': '🧑‍💼', 'reporter': '🎤', 'coach': '🏋️', 'guard': '🛡️',
+  // === 国家 ===
+  'china': '🇨🇳', 'japan': '🇯🇵', 'korea': '🇰🇷', 'india': '🇮🇳',
+  'england': '🇬🇧', 'america': '🇺🇸', 'canada': '🇨🇦', 'australia': '🇦🇺',
+  'france': '🇫🇷', 'germany': '🇩🇪', 'russia': '🇷🇺', 'singapore': '🇸🇬',
+  'london': '🇬🇧', 'new york': '🗽', 'paris': '🗼', 'tokyo': '🗼',
+  'sydney': '🇦🇺', 'language': '💬', 'world': '🌍', 'capital': '🏛️',
+  // === 中考核心 ===
+  'ability': '💪', 'accept': '🤝', 'achieve': '🏆', 'advice': '💡',
+  'afford': '💰', 'agree': '🤝', 'allow': '✅', 'appear': '👻',
+  'believe': '🤞', 'belong': '🏠', 'choose': '🤔', 'collect': '📦',
+  'communicate': '💬', 'compare': '⚖️', 'complete': '✅', 'consider': '🤔',
+  'continue': '➡️', 'decide': '🤔', 'describe': '📝', 'develop': '📈',
+  'discover': '🔍', 'discuss': '💬', 'encourage': '👏', 'enjoy': '😊',
+  'expect': '🤞', 'experience': '🧳', 'improve': '📈', 'include': '📋',
+  'introduce': '🤝', 'practice': '🎯',
+  // === 短语常用词 ===
+  'good morning': '🌅', 'good afternoon': '☀️', 'good evening': '🌆',
+  'how are you': '🙋', "i'm fine": '😊', 'nice to meet you': '🤝',
+  'long time no see': '👋', 'see you tomorrow': '👋',
+  'how much': '💰', 'can i try': '👗', 'i will take it': '🛒',
+  'discount': '🏷️', 'fitting room': '🚪', 'pay by card': '💳',
+  'menu': '📋', 'order': '📝', 'recommend': '👍', 'delicious': '😋',
+  'check please': '🧾', 'excuse me': '🙋', 'go straight': '⬆️',
+  'turn left': '⬅️', 'turn right': '➡️', 'airport': '✈️', 'taxi': '🚕',
+  'ticket': '🎫', 'book a room': '🏨', 'window seat': '🪟',
+  'what time': '⏰', 'speak slowly': '🐢',
+};
+
+function getEmoji(word) {
+  const key = word.toLowerCase().trim();
+  // Direct lookup
+  if (EMOJI_MAP[key]) return EMOJI_MAP[key];
+  // Try removing trailing punctuation
+  const clean = key.replace(/[!?.,;:]$/, '');
+  if (EMOJI_MAP[clean]) return EMOJI_MAP[clean];
+  // Try without articles
+  const noArticle = clean.replace(/^(a|an|the) /, '');
+  if (EMOJI_MAP[noArticle]) return EMOJI_MAP[noArticle];
+  // Fallback
+  return '🖼️';
+}
+
+function isKidMode() {
+  return STATE.kidMode || false;
+}
+
+function toggleKidMode() {
+  STATE.kidMode = !STATE.kidMode;
+  localStorage.setItem('studyEnglish_kidMode', STATE.kidMode);
+  // Refresh current page
+  const page = STATE.currentPage;
+  if (page === 'word-detail') renderWordDetail();
+  else if (page.startsWith('word')) renderWords();
+  else if (page === 'home') renderHome();
+  updateKidModeBtn();
+}
+
+function updateKidModeBtn() {
+  const btn = document.getElementById('kidModeToggle');
+  if (btn) {
+    const on = isKidMode();
+    btn.textContent = on ? '🧒' : '📝';
+    btn.title = on ? '切换到文字模式' : '切换到幼儿图片模式';
+    btn.classList.toggle('active', on);
+  }
+}
+
+/* ============================================================
+   ROUTER - 页面路由
+   ============================================================ */
+const router = {
+  go(page, data) {
+    // 隐藏所有页面
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (target) {
+      target.classList.add('active');
+      target.classList.remove('page-enter');
+      // 强制 reflow 后添加动画
+      void target.offsetWidth;
+      target.classList.add('page-enter');
+    }
+    // 更新 tab
+    document.querySelectorAll('.tab-item').forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === page ||
+        (page.startsWith('word') && t.dataset.tab === 'words') ||
+        (page.startsWith('phrase') && t.dataset.tab === 'phrases') ||
+        (page.startsWith('phonic') && t.dataset.tab === 'phonics') ||
+        (page.startsWith('grammar') && t.dataset.tab === 'grammar') ||
+        (page.startsWith('game') && t.dataset.tab === 'games') ||
+        (page.startsWith('exercise') && t.dataset.tab === 'exercises'));
+    });
+    STATE.currentPage = page;
+    // 调用渲染
+    const renderMap = {
+      'home': renderHome,
+      'words': renderWords,
+      'word-detail': () => renderWordDetail(),
+      'phrases': renderPhrases,
+      'phrase-detail': () => renderPhraseDetail(),
+      'phonics': renderPhonics,
+      'phonics-detail': () => renderPhonicsDetail(),
+      'picture-learn': renderPictureLearn,
+      'grammar': renderGrammar,
+      'grammar-detail': () => renderGrammarDetail(),
+      'games': renderGames,
+      'memory-game': () => startMemoryGame(),
+      'pop-game': () => startPopGame(),
+      'exercises': renderExercises,
+      'exercise-session': () => renderExerciseSession(),
+      'progress': renderProgress,
+    };
+    if (renderMap[page]) renderMap[page]();
+    updateStarDisplay();
+    window.scrollTo(0, 0);
+  }
+};
+
+/* ============================================================
+   GAMIFICATION - 星星 / 等级 / 奖励系统
+   ============================================================ */
+
+const LEVELS = [
+  { level: 1, name: '星星', icon: '🌟', need: 0 },
+  { level: 2, name: '月亮', icon: '🌙', need: 20 },
+  { level: 3, name: '太阳', icon: '☀️', need: 50 },
+  { level: 4, name: '国王', icon: '👑', need: 100 },
+  { level: 5, name: '城堡', icon: '🏰', need: 200 },
+];
+
+function getLevelInfo(level) {
+  const idx = Math.min(level - 1, LEVELS.length - 1);
+  return LEVELS[idx] || LEVELS[LEVELS.length - 1];
+}
+
+function updateStarDisplay() {
+  const r = getRecord();
+  const el = document.getElementById('starCount');
+  const badge = document.getElementById('levelBadge');
+  if (el) el.textContent = r.stars || 0;
+  if (badge) {
+    const info = getLevelInfo(r.level || 1);
+    badge.textContent = `${info.icon} ${info.name} Lv.${r.level || 1}`;
+  }
+}
+
+function awardStars(amount, reason) {
+  const r = getRecord();
+  r.stars = (r.stars || 0) + amount;
+  // Check level up
+  let oldLevel = r.level || 1;
+  for (let i = LEVELS.length - 1; i >= 0; i--) {
+    if (r.stars >= LEVELS[i].need) {
+      r.level = LEVELS[i].level;
+      break;
+    }
+  }
+  saveRecord(r);
+  updateStarDisplay();
+
+  // Star fly animation
+  for (let i = 0; i < Math.min(amount, 6); i++) {
+    setTimeout(() => {
+      const star = document.createElement('div');
+      star.className = 'star-fly';
+      star.textContent = '⭐';
+      star.style.left = (30 + Math.random() * 40) + '%';
+      star.style.top = (30 + Math.random() * 30) + '%';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 900);
+    }, i * 120);
+  }
+
+  // Level up celebration
+  if (r.level > oldLevel) {
+    setTimeout(() => showLevelUp(r.level), 500);
+  }
+
+  // Speak encouragement
+  sayEncouragement();
+}
+
+function showLevelUp(newLevel) {
+  const info = getLevelInfo(newLevel);
+  const overlay = document.createElement('div');
+  overlay.className = 'level-up-overlay';
+  overlay.innerHTML = `
+    <div class="level-up-box">
+      <div class="level-icon">${info.icon}</div>
+      <div class="level-title">🎉 升级啦！</div>
+      <div class="level-sub">你升到了 <strong>${info.name} Lv.${newLevel}</strong> 等级！</div>
+      <button class="level-btn" onclick="this.closest('.level-up-overlay').remove()">太棒了！</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  showBigConfetti();
+}
+
+function showBigConfetti() {
+  const colors = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff','#5f27cd','#00d2d3','#1dd1a1'];
+  for (let burst = 0; burst < 3; burst++) {
+    setTimeout(() => {
+      const container = document.createElement('div');
+      container.className = 'confetti-container';
+      for (let i = 0; i < 30; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.background = colors[i % colors.length];
+        piece.style.left = (Math.random() * 300 - 150) + 'px';
+        piece.style.top = (Math.random() * 60 - 30) + 'px';
+        piece.style.width = (6 + Math.random() * 8) + 'px';
+        piece.style.height = (6 + Math.random() * 8) + 'px';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        piece.style.animationDelay = (Math.random() * 0.3) + 's';
+        container.appendChild(piece);
+      }
+      document.body.appendChild(container);
+      setTimeout(() => container.remove(), 1500);
+    }, burst * 300);
+  }
+}
+
+function sayEncouragement() {
+  if (!window.speechSynthesis) return;
+  const words = ['Great!', 'Well done!', 'Awesome!', 'Good job!', 'Super!', 'Amazing!', 'Perfect!', 'Fantastic!', 'Excellent!'];
+  const msg = new SpeechSynthesisUtterance(words[Math.floor(Math.random() * words.length)]);
+  msg.lang = 'en-US'; msg.rate = 1.1; msg.pitch = 1.3;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(msg);
+}
+
+function showLevelPopup() {
+  const r = getRecord();
+  const info = getLevelInfo(r.level || 1);
+  const nextLevel = LEVELS.find(l => l.level === (r.level || 1) + 1);
+  const currStars = r.stars || 0;
+  const progress = nextLevel ? Math.min(100, Math.round((currStars - info.need) / (nextLevel.need - info.need) * 100)) : 100;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'level-up-overlay';
+  overlay.innerHTML = `
+    <div class="level-up-box" style="padding:32px 24px;">
+      <div style="font-size:3rem;margin-bottom:4px;">${info.icon}</div>
+      <div class="level-title">${info.name} Lv.${r.level || 1}</div>
+      <div class="level-sub">⭐ 星星总数: ${currStars}</div>
+      ${nextLevel ? `
+        <div style="margin:12px 0;">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-secondary);margin-bottom:4px;">
+            <span>${info.icon} ${info.name}</span>
+            <span>${nextLevel.icon} ${nextLevel.name}</span>
+          </div>
+          <div style="height:10px;background:var(--bg);border-radius:5px;overflow:hidden;">
+            <div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#ffd700,#ffb300);border-radius:5px;transition:width 0.5s;"></div>
+          </div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">
+            还需 ${nextLevel.need - currStars} 颗星星升级
+          </div>
+        </div>
+      ` : '<div style="margin:8px 0;color:var(--accent);font-weight:700;">🏆 已满级！</div>'}
+      <button class="level-btn" onclick="this.closest('.level-up-overlay').remove()">知道了 👍</button>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+
+/* ============================================================
+   GAMES - 趣味游戏
+   ============================================================ */
+
+const GAMES_LIST = [
+  { id: 'memory-game', icon: '🃏', title: '翻翻卡配对', desc: '翻转卡片，找到中英文配对' },
+  { id: 'pop-game', icon: '🫧', title: '泡泡单词', desc: '点击正确的单词泡泡' },
+];
+
+function renderGames() {
+  const container = document.getElementById('gameList');
+  const r = getRecord();
+  container.innerHTML = GAMES_LIST.map(g => {
+    const best = r.gameHighScores?.[g.id] || 0;
+    return `<div class="exercise-type-card" onclick="router.go('${g.id}')">
+      <div class="type-icon">${g.icon}</div>
+      <div class="type-title">${g.title}</div>
+      <div class="type-desc">${g.desc}</div>
+      ${best ? `<div style="font-size:0.75rem;color:var(--orange);margin-top:4px;">🏆 最高分: ${best}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ---------- Memory Game ---------- */
+function startMemoryGame() {
+  const r = getRecord();
+  const allWords = WORD_DATA.flatMap(cat => cat.words).filter(w => getEmoji(w.en) !== '🖼️');
+  // Pick 6 random words for 12 cards
+  const shuffled = allWords.sort(() => Math.random() - 0.5).slice(0, 6);
+  // Create pairs: [emoji, en, emoji, en, ...]
+  const pairs = shuffled.flatMap(w => [
+    { id: 'img-' + w.en, text: getEmoji(w.en), type: 'img', pair: w.en },
+    { id: 'en-' + w.en, text: w.en, type: 'en', pair: getEmoji(w.en) }
+  ]);
+  // Shuffle
+  const cards = pairs.sort(() => Math.random() - 0.5).map((c, i) => ({ ...c, idx: i, flipped: false, matched: false }));
+
+  STATE.memory = { cards, flipped: [], matched: [], score: 0, locked: false, pairs: 0, total: shuffled.length };
+  renderMemoryBoard();
+}
+
+function renderMemoryBoard() {
+  const m = STATE.memory;
+  document.getElementById('memoryScore').textContent = m.score;
+  document.getElementById('memoryMatches').textContent = m.pairs;
+  document.getElementById('memoryTotal').textContent = m.total;
+
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = m.cards.map((c, i) => {
+    let cls = 'memory-card';
+    if (c.flipped || c.matched) cls += ' flipped';
+    if (c.matched) cls += ' matched';
+    const display = (c.flipped || c.matched) ? c.text : '?';
+    const isImg = c.type === 'img';
+    return `<div class="${cls}" data-idx="${i}" onclick="flipCard(${i})" style="${isImg ? 'font-size:2rem;' : ''}">
+      ${display}
+    </div>`;
+  }).join('');
+
+  if (m.pairs === m.total) {
+    // Game won!
+    setTimeout(() => {
+      const bonus = m.total * 2;
+      awardStars(bonus, '记忆游戏完成');
+      const r = getRecord();
+      if (!r.gameHighScores) r.gameHighScores = {};
+      if ((m.score) > (r.gameHighScores['memory-game'] || 0)) {
+        r.gameHighScores['memory-game'] = m.score;
+        saveRecord(r);
+      }
+      showBigConfetti();
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 0;">
+        <div style="font-size:3rem;margin-bottom:8px;">🎉</div>
+        <div style="font-size:1.3rem;font-weight:700;margin-bottom:4px;">全部配对成功！</div>
+        <div style="color:var(--text-secondary);margin-bottom:16px;">获得 ⭐ × ${bonus}</div>
+        <button class="exercise-btn" onclick="router.go('games')">返回游戏</button>
+      </div>`;
+    }, 600);
+  }
+}
+
+function flipCard(idx) {
+  const m = STATE.memory;
+  if (m.locked) return;
+  const card = m.cards[idx];
+  if (card.flipped || card.matched) return;
+  if (m.flipped.length >= 2) return;
+
+  card.flipped = true;
+  m.flipped.push(idx);
+  renderMemoryBoard();
+
+  if (m.flipped.length === 2) {
+    m.locked = true;
+    const [i1, i2] = m.flipped;
+    const c1 = m.cards[i1];
+    const c2 = m.cards[i2];
+    // Match if one is en and other is zh, and they share pair key
+    const isMatch = (c1.type !== c2.type) && (c1.pair === c2.text || c2.pair === c1.text);
+
+    if (isMatch) {
+      c1.matched = true; c2.matched = true;
+      m.pairs++; m.score += 10;
+      m.flipped = [];
+      m.locked = false;
+      renderMemoryBoard();
+    } else {
+      setTimeout(() => {
+        c1.flipped = false; c2.flipped = false;
+        m.flipped = [];
+        m.locked = false;
+        renderMemoryBoard();
+      }, 800);
+    }
+  }
+}
+
+/* ---------- Pop Game ---------- */
+function startPopGame() {
+  STATE.popGame = { bubbles: [], score: 0, lives: 3, active: true, question: '', answer: '' };
+  document.getElementById('popScore').textContent = '0';
+  document.getElementById('popLives').textContent = '3';
+  document.getElementById('popRestartBtn').style.display = 'inline-block';
+  nextPopRound();
+}
+
+// 碰撞避免：为泡泡找一个不严重重叠的位置
+function pickBubblePosition(size, areaEl, existingBubbleEls) {
+  const rect = areaEl.getBoundingClientRect();
+  const minGap = size * 0.25; // 最小间距 = 泡泡半径的 25%
+  const maxAttempts = 40;
+  let bestPos = null, bestOverlap = Infinity;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const leftPct = 3 + Math.random() * 90;
+    const topPct = 3 + Math.random() * 80;
+    const leftPx = rect.width * leftPct / 100;
+    const topPx = rect.height * topPct / 100;
+    let maxOverlap = 0;
+
+    for (const eb of existingBubbleEls) {
+      const eSize = parseFloat(eb.style.width);
+      const eLeftPx = rect.width * parseFloat(eb.style.left) / 100;
+      const eTopPx = rect.height * parseFloat(eb.style.top) / 100;
+      const dx = (leftPx + size/2) - (eLeftPx + eSize/2);
+      const dy = (topPx + size/2) - (eTopPx + eSize/2);
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const minDist = (size + eSize) / 2 - minGap;
+      if (dist < minDist) {
+        const overlap = minDist - dist;
+        if (overlap > maxOverlap) maxOverlap = overlap;
+      }
+    }
+
+    if (maxOverlap < bestOverlap) {
+      bestOverlap = maxOverlap;
+      bestPos = { left: leftPct, top: topPct };
+    }
+    if (maxOverlap <= 0) break; // 找到不重叠的位置
+  }
+  return bestPos || { left: 5 + Math.random() * 80, top: 5 + Math.random() * 75 };
+}
+
+function nextPopRound() {
+  const pg = STATE.popGame;
+  if (!pg.active || pg.lives <= 0) {
+    endPopGame();
+    return;
+  }
+
+  // Pick a random word
+  const allWords = WORD_DATA.flatMap(cat => cat.words);
+  const word = allWords[Math.floor(Math.random() * allWords.length)];
+  const kid = isKidMode();
+
+  // Decide mode:
+  // Kid mode: show emoji → find English word
+  // Normal mode: show zh → find en, or show en → find zh
+  if (kid) {
+    pg.question = getEmoji(word.en);
+    pg.answer = word.en;
+    document.getElementById('popQuestion').innerHTML = `请找到: <span style="font-size:2.5rem;display:block;margin:6px 0;">${pg.question}</span>`;
+
+    // Options are English words
+    const count = 4 + Math.floor(Math.random() * 3);
+    let options = [pg.answer];
+    const pool = allWords.map(w => w.en).filter(w => w !== pg.answer);
+    while (options.length < count) {
+      const opt = pool[Math.floor(Math.random() * pool.length)];
+      if (!options.includes(opt)) options.push(opt);
+    }
+    options = options.sort(() => Math.random() - 0.5);
+
+    // Populate bubbles
+    const area = document.getElementById('popArea');
+    area.innerHTML = '';
+    pg.bubbles = [];
+    const bubbleEls = [];
+    options.forEach((opt, i) => {
+      const bubble = document.createElement('div');
+      bubble.className = 'pop-bubble';
+      bubble.textContent = opt;
+      bubble.dataset.value = opt;
+      bubble.onclick = () => popBubble(opt);
+      const size = 60 + Math.random() * 40;
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      const pos = pickBubblePosition(size, area, bubbleEls);
+      bubble.style.left = pos.left + '%';
+      bubble.style.top = pos.top + '%';
+      bubble.style.fontSize = (size * 0.26) + 'px';
+      const colors = ['#6c5ce7','#00b894','#fdcb6e','#ff7675','#a29bfe','#55efc4','#fd79a8','#e17055'];
+      bubble.style.background = colors[i % colors.length];
+      bubble.style.color = '#fff';
+      area.appendChild(bubble);
+      bubbleEls.push(bubble);
+      pg.bubbles.push(opt);
+    });
+    return;
+  }
+
+  // Normal mode: show zh → find en, or show en → find zh
+  const showZh = Math.random() > 0.5;
+  pg.question = showZh ? word.zh : word.en;
+  pg.answer = showZh ? word.en : word.zh;
+
+  document.getElementById('popQuestion').textContent = `请找到: ${pg.question}`;
+
+  // Generate 4-6 bubbles including the correct answer
+  const count = 4 + Math.floor(Math.random() * 3);
+  let options = [pg.answer];
+  const pool = allWords.map(w => showZh ? w.en : w.zh).filter(w => w !== pg.answer);
+  while (options.length < count) {
+    const opt = pool[Math.floor(Math.random() * pool.length)];
+    if (!options.includes(opt)) options.push(opt);
+  }
+  options = options.sort(() => Math.random() - 0.5);
+
+  // Clear old area
+  const area = document.getElementById('popArea');
+  area.innerHTML = '';
+  pg.bubbles = [];
+
+  // Create bubbles
+  const bubbleEls = [];
+  options.forEach((opt, i) => {
+    const bubble = document.createElement('div');
+    bubble.className = 'pop-bubble';
+    bubble.textContent = opt;
+    bubble.dataset.value = opt;
+    bubble.onclick = () => popBubble(opt);
+
+    const size = 60 + Math.random() * 40;
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    const pos = pickBubblePosition(size, area, bubbleEls);
+    bubble.style.left = pos.left + '%';
+    bubble.style.top = pos.top + '%';
+    bubble.style.fontSize = (size * 0.28) + 'px';
+
+    // Random color
+    const colors = ['#6c5ce7','#00b894','#fdcb6e','#ff7675','#a29bfe','#55efc4','#fd79a8','#e17055'];
+    bubble.style.background = colors[i % colors.length];
+    bubble.style.color = '#fff';
+
+    area.appendChild(bubble);
+    bubbleEls.push(bubble);
+    pg.bubbles.push(opt);
+  });
+}
+
+function popBubble(value) {
+  const pg = STATE.popGame;
+  if (!pg.active) return;
+
+  const isCorrect = value === pg.answer;
+  const bubbles = document.querySelectorAll('.pop-bubble');
+
+  // Disable all clicks temporarily
+  bubbles.forEach(b => b.onclick = null);
+
+  if (isCorrect) {
+    pg.score += 10;
+    document.getElementById('popScore').textContent = pg.score;
+    // Highlight correct bubble
+    bubbles.forEach(b => {
+      if (b.dataset.value === pg.answer) b.classList.add('correct');
+    });
+    awardStars(1, '泡泡游戏答对');
+    setTimeout(() => nextPopRound(), 600);
+  } else {
+    pg.lives--;
+    document.getElementById('popLives').textContent = pg.lives;
+    // Shake wrong bubble
+    bubbles.forEach(b => {
+      if (b.dataset.value === value) {
+        b.style.animation = 'shake 0.4s ease';
+        b.style.background = '#ff7675';
+      }
+      if (b.dataset.value === pg.answer) {
+        b.style.border = '3px solid var(--accent)';
+      }
+    });
+    if (pg.lives <= 0) {
+      setTimeout(() => endPopGame(), 800);
+    } else {
+      setTimeout(() => nextPopRound(), 1000);
+    }
+  }
+}
+
+function endPopGame() {
+  const pg = STATE.popGame;
+  pg.active = false;
+  const area = document.getElementById('popArea');
+  area.innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
+      <div style="font-size:3rem;margin-bottom:8px;">${pg.lives > 0 ? '🎉' : '😅'}</div>
+      <div style="font-size:1.3rem;font-weight:700;">${pg.lives > 0 ? '恭喜通关！' : '游戏结束'}</div>
+      <div style="color:var(--text-secondary);margin:4px 0 12px;">得分: ${pg.score}</div>
+      <button class="exercise-btn" onclick="startPopGame()">再玩一次</button>
+    </div>`;
+  document.getElementById('popQuestion').textContent = '游戏结束';
+
+  // Save score
+  if (pg.score > 0) {
+    const r = getRecord();
+    if (!r.gameHighScores) r.gameHighScores = {};
+    if (pg.score > (r.gameHighScores['pop-game'] || 0)) {
+      r.gameHighScores['pop-game'] = pg.score;
+      saveRecord(r);
+    }
+    const bonus = Math.floor(pg.score / 10);
+    if (bonus > 0) awardStars(bonus, '泡泡游戏完成');
+  }
+}
+
+/* ============================================================
+   PICTURE LEARNING - 看图学单词
+   ============================================================ */
+let pictureSessionWords = [];
+let pictureSessionIndex = 0;
+
+function renderPictureLearn() {
+  const container = document.getElementById('pictureLearnCategories');
+  container.innerHTML = WORD_DATA.map(cat =>
+    `<div class="category-card" onclick="startPictureCategory('${cat.id}')">
+      <div class="card-icon">📸</div>
+      <div class="card-title">${cat.name}</div>
+      <div class="card-count">${cat.words.length} 个单词 · 看图学习</div>
+    </div>`
+  ).join('');
+}
+
+function startPictureCategory(catId) {
+  const cat = WORD_DATA.find(c => c.id === catId);
+  if (!cat) return;
+  pictureSessionWords = cat.words;
+  pictureSessionIndex = 0;
+  document.getElementById('pictureSessionHeader').innerHTML =
+    `<h1>${cat.icon || '📸'} ${cat.name}</h1><p>看图学单词 · 共 ${cat.words.length} 个</p>`;
+  router.go('picture-session');
+  renderPictureWord();
+}
+
+function renderPictureWord() {
+  const words = pictureSessionWords;
+  const idx = pictureSessionIndex;
+  if (idx >= words.length) {
+    // Finished!
+    document.getElementById('pictureSessionContent').innerHTML = `
+      <div class="exercise-area" style="text-align:center;padding:40px 20px;">
+        <div style="font-size:4rem;margin-bottom:12px;">🎉</div>
+        <div style="font-size:1.3rem;font-weight:700;margin-bottom:8px;">太棒了！学完了全部单词！</div>
+        <button class="exercise-btn" onclick="router.go('picture-learn')" style="margin-top:12px;">继续学习</button>
+      </div>`;
+    awardStars(3, '看图学词完成');
+    return;
+  }
+
+  const w = words[idx];
+  const emoji = getEmoji(w.en);
+  const progress = Math.round(idx / words.length * 100);
+
+  document.getElementById('pictureSessionContent').innerHTML = `
+    <div class="exercise-area">
+      <div class="exercise-progress">
+        <span>第 ${idx+1}/${words.length} 个</span>
+        <div class="progress-bar"><div class="fill" style="width:${progress}%"></div></div>
+      </div>
+      <div style="text-align:center;padding:20px 0;">
+        <div style="font-size:5rem;line-height:1.4;animation:popIn 0.5s ease;">${emoji}</div>
+        <div style="font-size:2rem;font-weight:700;margin:12px 0;color:var(--primary);">${w.en}</div>
+        <div style="font-size:0.9rem;color:var(--text-secondary);">${w.phonetic}</div>
+        ${!isKidMode() ? `<div style="font-size:1.1rem;color:var(--text-secondary);margin-top:4px;">${w.zh}</div>` : ''}
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="exercise-btn" onclick="speak('${w.en.replace(/'/g, "\\'")}')">🔊 听发音</button>
+        <button class="exercise-btn exercise-btn-secondary" onclick="nextPictureWord()">下一个 →</button>
+      </div>
+    </div>`;
+}
+
+function nextPictureWord() {
+  pictureSessionIndex++;
+  renderPictureWord();
+}
+
+/* ============================================================
+   RENDER - Home 首页
+   ============================================================ */
+function renderHome() {
+  const r = initDailyStat(getRecord());
+  saveRecord(r);
+  const kid = isKidMode();
+
+  // In kid mode: show simpler home with big picture buttons
+  if (kid) {
+    document.querySelectorAll('.category-card .card-count').forEach(el => el.remove());
+    document.getElementById('homeMotivation').innerHTML = `
+      <div style="text-align:center;padding:8px 0 0;">
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <div class="category-card" style="flex:1;min-width:120px;max-width:160px;padding:24px 12px;animation:popIn 0.5s ease;"
+               onclick="router.go('picture-learn')">
+            <div style="font-size:3rem;">🖼️</div>
+            <div class="card-title" style="font-size:1rem;">看图学词</div>
+          </div>
+          <div class="category-card" style="flex:1;min-width:120px;max-width:160px;padding:24px 12px;animation:popIn 0.6s ease;"
+               onclick="router.go('memory-game')">
+            <div style="font-size:3rem;">🃏</div>
+            <div class="card-title" style="font-size:1rem;">配对游戏</div>
+          </div>
+          <div class="category-card" style="flex:1;min-width:120px;max-width:160px;padding:24px 12px;animation:popIn 0.7s ease;"
+               onclick="router.go('pop-game')">
+            <div style="font-size:3rem;">🫧</div>
+            <div class="card-title" style="font-size:1rem;">泡泡单词</div>
+          </div>
+          <div class="category-card" style="flex:1;min-width:120px;max-width:160px;padding:24px 12px;animation:popIn 0.8s ease;"
+               onclick="router.go('words')">
+            <div style="font-size:3rem;">📖</div>
+            <div class="card-title" style="font-size:1rem;">单词本</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;font-size:0.9rem;color:var(--text-secondary);">
+          ⭐ 星星: ${r.stars || 0}
+        </div>
+      </div>`;
+    updateStarDisplay();
+    // Daily first-visit bonus
+    const today = new Date().toISOString().slice(0,10);
+    if (!r._lastBonusDate || r._lastBonusDate !== today) {
+      r._lastBonusDate = today;
+      const streak = getStreakDays(r);
+      const bonus = Math.min(1 + streak, 5);
+      const r2 = getRecord();
+      r2._lastBonusDate = today;
+      r2.stars = (r2.stars || 0) + bonus;
+      saveRecord(r2);
+      updateStarDisplay();
+      setTimeout(() => {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);padding:24px 32px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.2);z-index:2000;text-align:center;animation:popIn 0.5s ease;';
+        toast.innerHTML = `🔥 连续学习 ${streak} 天！<br>获得 ⭐ × ${bonus} 奖励！<br><button class="level-btn" style="margin-top:12px;" onclick="this.parentElement.remove()">太好了！</button>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 5000);
+      }, 500);
+    }
+    return;
+  }
+
+  const idx = new Date().getDate() % DAILY_MOTIVATIONS.length;
+  document.getElementById('homeMotivation').innerHTML =
+    `<div style="font-size:1.1rem;font-weight:500;margin-bottom:4px;">💡 每日一句</div>
+     <em>${DAILY_MOTIVATIONS[idx]}</em>`;
+
+  // Restore card descriptions
+  document.querySelectorAll('.category-card').forEach(el => {
+    const count = el.querySelector('.card-count');
+    if (el.querySelector('.card-icon')?.textContent === '🖼️' && !count) {
+      // no-op, picture card handled separately
+    }
+  });
+
+  // Daily first-visit bonus
+  const today = new Date().toISOString().slice(0,10);
+  if (!r._lastBonusDate || r._lastBonusDate !== today) {
+    r._lastBonusDate = today;
+    const streak = getStreakDays(r);
+    const bonus = Math.min(1 + streak, 5);
+    const r2 = getRecord();
+    r2._lastBonusDate = today;
+    r2.stars = (r2.stars || 0) + bonus;
+    saveRecord(r2);
+    updateStarDisplay();
+    // Show bonus toast
+    setTimeout(() => {
+      const toast = document.createElement('div');
+      toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);padding:24px 32px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.2);z-index:2000;text-align:center;animation:popIn 0.5s ease;';
+      toast.innerHTML = `🔥 连续学习 ${streak} 天！<br>获得 ⭐ × ${bonus} 奖励！<br><button class="level-btn" style="margin-top:12px;" onclick="this.parentElement.remove()">太好了！</button>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 5000);
+    }, 500);
+  }
+}
+
+function getStreakDays(r) {
+  if (!r.dailyStats) return 1;
+  const dates = Object.keys(r.dailyStats).sort().reverse();
+  if (dates.length === 0) return 1;
+  let streak = 1;
+  const today = new Date();
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i]);
+    const d2 = new Date(dates[i+1]);
+    const diff = Math.round((d1 - d2) / 86400000);
+    if (diff === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+/* ============================================================
+   RENDER - 单词模块
+   ============================================================ */
+function renderWords() {
+  const r = getRecord();
+  const total = WORD_DATA.reduce((s, c) => s + c.words.length, 0);
+  const mastered = Object.keys(r.mastered).length;
+  const container = document.getElementById('wordCategories');
+  container.innerHTML = WORD_DATA.map(cat => {
+    const catWords = cat.words;
+    const catMastered = catWords.filter(w => r.mastered[cat.id + '|' + w.en]).length;
+    const pct = catWords.length ? Math.round(catMastered / catWords.length * 100) : 0;
+    return `<div class="category-card" onclick="openWordCategory('${cat.id}')">
+      <div class="card-icon">${cat.icon}</div>
+      <div class="card-title">${cat.name}</div>
+      <div class="card-count">${catWords.length} 个单词 · 已掌握 ${catMastered}</div>
+      <div class="card-progress"><div class="bar" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function openWordCategory(catId) {
+  STATE.wordCategory = catId;
+  router.go('word-detail');
+}
+
+function renderWordDetail() {
+  const cat = WORD_DATA.find(c => c.id === STATE.wordCategory);
+  if (!cat) return;
+  const r = getRecord();
+  const kid = isKidMode();
+  document.getElementById('wordDetailHeader').innerHTML =
+    `<h1>${cat.icon} ${cat.name}</h1><p>${kid ? '👶 看图学单词模式' : '共 ' + cat.words.length + ' 个单词'}</p>`;
+
+  const query = (document.getElementById('wordSearch').value || '').toLowerCase().trim();
+  let words = cat.words;
+  if (query) {
+    words = words.filter(w => w.en.toLowerCase().includes(query) || w.zh.includes(query));
+  }
+
+  const container = document.getElementById('wordList');
+  container.innerHTML = words.map(w => {
+    const key = cat.id + '|' + w.en;
+    const isStarred = !!r.starred[key];
+    const isMastered = !!r.mastered[key];
+    const emoji = getEmoji(w.en);
+    if (kid) {
+      return `<div class="word-card" style="border-left-color:var(--accent);text-align:center;">
+        <div style="font-size:4rem;line-height:1.3;animation:popIn 0.4s ease;">${emoji}</div>
+        <div class="word-en" style="justify-content:center;font-size:1.8rem;">
+          ${w.en}
+          <button class="speak-btn" onclick="event.stopPropagation();speak('${w.en}')">🔊</button>
+        </div>
+        <div class="word-phonetic" style="font-size:1rem;">${w.phonetic}</div>
+        ${isMastered ? '<div><span style="font-size:0.85rem;background:var(--accent-bg);padding:2px 14px;border-radius:10px;color:var(--accent);font-weight:600;">✅ 已掌握</span></div>' : ''}
+        <div class="word-actions" style="justify-content:center;">
+          <button class="${isStarred ? 'btn-starred' : ''}" onclick="event.stopPropagation();toggleStar('${key}')">
+            ${isStarred ? '⭐' : '☆'}
+          </button>
+          <button class="${isMastered ? 'btn-mastered' : ''}" onclick="event.stopPropagation();toggleMastered('${key}')">
+            ${isMastered ? '✅' : '○ 标记掌握'}
+          </button>
+        </div>
+      </div>`;
+    }
+    return `<div class="word-card">
+      <div class="word-en">
+        ${emoji} ${w.en}
+        <button class="speak-btn" onclick="event.stopPropagation();speak('${w.en}')">🔊</button>
+        ${isMastered ? '<span style="margin-left:auto;font-size:0.8rem;background:var(--accent-bg);padding:2px 10px;border-radius:10px;color:var(--accent)">✓ 已掌握</span>' : ''}
+      </div>
+      <div class="word-phonetic">${w.phonetic}</div>
+      <div class="word-zh">${w.zh}</div>
+      <div class="word-actions">
+        <button class="${isStarred ? 'btn-starred' : ''}" onclick="event.stopPropagation();toggleStar('${key}')">
+          ${isStarred ? '★ 已收藏' : '☆ 收藏'}
+        </button>
+        <button class="${isMastered ? 'btn-mastered' : ''}" onclick="event.stopPropagation();toggleMastered('${key}')">
+          ${isMastered ? '✅ 已掌握' : '○ 标记掌握'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (words.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><p>未找到匹配的单词</p></div>`;
+  }
+}
+
+/* ============================================================
+   RENDER - 短语模块
+   ============================================================ */
+function renderPhrases() {
+  const container = document.getElementById('phraseScenes');
+  container.innerHTML = PHRASE_DATA.map(scene =>
+    `<div class="scene-card" onclick="openPhraseScene('${scene.id}')">
+      <div class="card-icon">${scene.icon}</div>
+      <div class="card-title">${scene.name}</div>
+      <div class="card-count">${scene.phrases.length} 个短语</div>
+    </div>`
+  ).join('');
+}
+
+function openPhraseScene(sceneId) {
+  STATE.phraseScene = sceneId;
+  router.go('phrase-detail');
+}
+
+function renderPhraseDetail() {
+  const scene = PHRASE_DATA.find(s => s.id === STATE.phraseScene);
+  if (!scene) return;
+  document.getElementById('phraseDetailHeader').innerHTML =
+    `<h1>${scene.icon} ${scene.name}</h1><p>共 ${scene.phrases.length} 个短语</p>`;
+
+  const container = document.getElementById('phraseList');
+  container.innerHTML = scene.phrases.map(p =>
+    `<div class="phrase-card">
+      <div class="phrase-en">
+        ${p.en}
+        <button class="speak-btn" onclick="event.stopPropagation();speak('${p.en.replace(/'/g, "\\'")}')">🔊</button>
+      </div>
+      <div class="phrase-zh">${p.zh}</div>
+    </div>`
+  ).join('');
+}
+
+/* ============================================================
+   RENDER - 自然拼读模块
+   ============================================================ */
+function renderPhonics() {
+  const container = document.getElementById('phonicsCategories');
+  container.innerHTML = PHONICS_DATA.map(cat =>
+    `<div class="category-card" onclick="openPhonicsCategory('${cat.id}')">
+      <div class="card-icon">${cat.icon}</div>
+      <div class="card-title">${cat.name}</div>
+      <div class="card-count">${cat.rules.length} 条拼读规则</div>
+    </div>`
+  ).join('');
+}
+
+function openPhonicsCategory(catId) {
+  STATE.phonicsCategory = catId;
+  router.go('phonics-detail');
+}
+
+function renderPhonicsDetail() {
+  const cat = PHONICS_DATA.find(c => c.id === STATE.phonicsCategory);
+  if (!cat) return;
+  document.getElementById('phonicsDetailHeader').innerHTML =
+    `<h1>${cat.icon} ${cat.name}</h1><p>${cat.desc}</p>`;
+
+  const container = document.getElementById('phonicsRuleList');
+  container.innerHTML = cat.rules.map(r =>
+    `<div class="rule-card">
+      <div class="rule-pattern">${r.pattern}  →  ${r.sound}</div>
+      <div class="rule-desc">${r.desc}</div>
+      <div class="rule-examples">
+        ${r.examples.map(ex =>
+          `<span class="ex-tag" onclick="speak('${ex.replace(/'/g, "\\'")}')">🔊 ${ex}</span>`
+        ).join('')}
+      </div>
+    </div>`
+  ).join('');
+}
+
+/* ============================================================
+   RENDER - 语法模块
+   ============================================================ */
+function renderGrammar() {
+  const container = document.getElementById('grammarCategories');
+  container.innerHTML = GRAMMAR_DATA.map(cat =>
+    `<div class="category-card" onclick="openGrammarCategory('${cat.id}')">
+      <div class="card-icon">${cat.icon}</div>
+      <div class="card-title">${cat.name}</div>
+      <div class="card-count">${cat.topics.length} 个知识点</div>
+    </div>`
+  ).join('');
+}
+
+function openGrammarCategory(catId) {
+  STATE.grammarCategory = catId;
+  router.go('grammar-detail');
+}
+
+function renderGrammarDetail() {
+  const cat = GRAMMAR_DATA.find(c => c.id === STATE.grammarCategory);
+  if (!cat) return;
+  document.getElementById('grammarDetailHeader').innerHTML =
+    `<h1>${cat.icon} ${cat.name}</h1><p>${cat.desc}</p>`;
+
+  const container = document.getElementById('grammarTopicList');
+  container.innerHTML = cat.topics.map(t =>
+    `<div class="topic-card">
+      <div class="topic-title">${t.title}</div>
+      ${t.structure ? `<div class="topic-structure">${t.structure}</div>` : ''}
+      <div class="topic-explanation">${t.explanation}</div>
+      <div class="topic-examples">
+        ${t.examples.map(ex =>
+          `<span class="ex-tag" onclick="speak('${ex.replace(/'/g, "\\'")}')">🔊 ${ex}</span>`
+        ).join('')}
+      </div>
+    </div>`
+  ).join('');
+}
+
+/* ============================================================
+   RENDER - 练习模块
+   ============================================================ */
+const EXERCISE_TYPES = [
+  { id: 'choice-en', icon: '🅰️', title: '看中文选英文', desc: '根据中文意思选择对应的英文单词' },
+  { id: 'choice-zh', icon: '🀄', title: '看英文选中文', desc: '根据英文单词选择对应的中文意思' },
+  { id: 'spell', icon: '✏️', title: '听音拼写', desc: '听发音，拼写出正确的单词' },
+  { id: 'fill', icon: '📝', title: '句子填空', desc: '根据中文提示，补全英文句子' },
+  { id: 'grammar-q', icon: '🎯', title: '语法选择', desc: '语法知识点单选题' },
+  { id: 'picture-match', icon: '🖼️', title: '图片匹配', desc: '看图案选对应的英文单词' },
+];
+
+function renderExercises() {
+  const container = document.getElementById('exerciseTypes');
+  container.innerHTML = EXERCISE_TYPES.map(t =>
+    `<div class="exercise-type-card" onclick="startExercise('${t.id}')">
+      <div class="type-icon">${t.icon}</div>
+      <div class="type-title">${t.title}</div>
+      <div class="type-desc">${t.desc}</div>
+    </div>`
+  ).join('');
+}
+
+function startExercise(type) {
+  // 生成题目
+  const allWords = WORD_DATA.flatMap(cat =>
+    cat.words.map(w => ({ ...w, catId: cat.id }))
+  );
+  // 随机选 10 题 (或全部，如果不足)
+  const shuffled = [...allWords].sort(() => Math.random() - 0.5);
+  const count = Math.min(10, shuffled.length);
+  const selected = shuffled.slice(0, count);
+
+  let questions = [];
+  if (type === 'choice-en') {
+    questions = selected.map(w => ({
+      prompt: w.zh,
+      answer: w.en,
+      phonetic: w.phonetic,
+      options: generateOptions(w.en, allWords.map(x => x.en), 4),
+      type: 'choice',
+    }));
+  } else if (type === 'choice-zh') {
+    questions = selected.map(w => ({
+      prompt: w.en,
+      answer: w.zh,
+      phonetic: w.phonetic,
+      options: generateOptions(w.zh, allWords.map(x => x.zh), 4),
+      type: 'choice',
+    }));
+  } else if (type === 'spell') {
+    questions = selected.map(w => ({
+      prompt: '听发音拼写单词',
+      answer: w.en,
+      phonetic: w.phonetic,
+      hint: w.zh + ' ' + w.phonetic,
+      type: 'spell',
+    }));
+  } else if (type === 'fill') {
+    // 使用短语做填空题
+    const allPhrases = PHRASE_DATA.flatMap(s => s.phrases.map(p => ({ ...p, sceneId: s.id })));
+    const shuffledP = [...allPhrases].sort(() => Math.random() - 0.5).slice(0, count);
+    questions = shuffledP.map(p => {
+      // 挖掉一个关键词
+      const words = p.en.split(' ');
+      if (words.length <= 2) {
+        return { prompt: p.zh + '\n' + p.en, answer: '', type: 'fill', fullAnswer: p.en, hint: '', sceneId: p.sceneId };
+      }
+      const idx = Math.floor(Math.random() * words.length);
+      const answer = words[idx].replace(/[!?,.]/g, '');
+      const blankLine = words.map((w, i) => i === idx ? '______' : w).join(' ');
+      return {
+        prompt: p.zh,
+        answer: answer.toLowerCase(),
+        fullAnswer: p.en,
+        hint: blankLine,
+        type: 'fill',
+        sceneId: p.sceneId,
+      };
+    }).filter(q => q.answer);
+  } else if (type === 'grammar-q') {
+    // 语法知识单选题（每个带 emoji 配图）
+    const GRAMMAR_QUESTIONS = [
+      { prompt: '下列哪个是名词？', answer: 'book', emoji: '📖', options: ['book', 'run', 'beautiful', 'slowly'] },
+      { prompt: '下列哪个是动词？', answer: 'run', emoji: '🏃', options: ['happy', 'run', 'table', 'blue'] },
+      { prompt: '下列哪个是形容词？', answer: 'beautiful', emoji: '🌸', options: ['beautiful', 'eat', 'school', 'they'] },
+      { prompt: '"I" 的宾格形式是什么？', answer: 'me', emoji: '👤', options: ['me', 'my', 'mine', 'myself'] },
+      { prompt: '一般现在时中，三单动词需要？', answer: '加 -s/-es', emoji: '📝', options: ['加 -s/-es', '加 -ed', '加 -ing', '不变'] },
+      { prompt: '"He ______ a student." 应填？', answer: 'is', emoji: '✅', options: ['is', 'am', 'are', 'be'] },
+      { prompt: '表示"正在做某事"用哪种时态？', answer: '现在进行时', emoji: '⏳', options: ['现在进行时', '一般现在时', '一般过去时', '一般将来时'] },
+      { prompt: '"She ___ to school yesterday." 应填？', answer: 'went', emoji: '🚶', options: ['went', 'goes', 'will go', 'is going'] },
+      { prompt: '下列哪个是不可数名词？', answer: 'water', emoji: '💧', options: ['water', 'book', 'apple', 'student'] },
+      { prompt: '"There ____ a book..." 应填？', answer: 'is', emoji: '📚', options: ['is', 'are', 'am', 'be'] },
+      { prompt: '下列哪个是副词？', answer: 'quickly', emoji: '⚡', options: ['quickly', 'quick', 'quicken', 'quickness'] },
+      { prompt: '"Can you help ____ ?" 应填？', answer: 'me', emoji: '🙋', options: ['me', 'I', 'my', 'mine'] },
+      { prompt: '"She is ____ than her sister." 应填？', answer: 'taller', emoji: '📏', options: ['taller', 'tall', 'tallest', 'more tall'] },
+      { prompt: '"They ____ playing football now." 应填？', answer: 'are', emoji: '⚽', options: ['are', 'is', 'am', 'was'] },
+      { prompt: '下列哪个是介词？', answer: 'in', emoji: '📥', options: ['in', 'and', 'but', 'because'] },
+      { prompt: '"Where ____ you come from?" 应填？', answer: 'do', emoji: '❓', options: ['do', 'does', 'are', 'is'] },
+      { prompt: '被动语态的结构是？', answer: 'be + 过去分词', emoji: '🔄', options: ['be + 过去分词', 'have + 过去分词', 'be + 现在分词', 'will + 动词原形'] },
+      { prompt: '"the biggest" 是什么形式？', answer: '最高级', emoji: '🏆', options: ['最高级', '比较级', '原级', '同级比较'] },
+      { prompt: '"Are you a student?" 如何回答？', answer: 'Yes, I am.', emoji: '👍', options: ['Yes, I am.', 'Yes, I do.', 'Yes, I can.', 'Yes, I have.'] },
+      { prompt: '"I have finished homework." 是什么时态？', answer: '现在完成时', emoji: '✅', options: ['现在完成时', '一般过去时', '一般现在时', '过去完成时'] },
+    ];
+    const shuffledG = [...GRAMMAR_QUESTIONS].sort(() => Math.random() - 0.5);
+    const gCount = Math.min(10, shuffledG.length);
+    questions = shuffledG.slice(0, gCount).map(q => ({
+      prompt: q.emoji ? `${q.emoji}  ${q.prompt}` : q.prompt,
+      answer: q.answer,
+      emoji: q.emoji || '',
+      options: generateOptions(q.answer, q.options.concat(GRAMMAR_QUESTIONS.flatMap(x => x.options)).filter((v,i,a) => a.indexOf(v)===i), 4),
+      type: 'choice',
+    }));
+  } else if (type === 'picture-match') {
+    // 看图选英文
+    const wordsWithEmoji = WORD_DATA.flatMap(cat => cat.words).filter(w => getEmoji(w.en) !== '🖼️');
+    const shuffled = wordsWithEmoji.sort(() => Math.random() - 0.5).slice(0, 10);
+    questions = shuffled.map(w => ({
+      prompt: getEmoji(w.en),
+      answer: w.en,
+      phonetic: w.phonetic,
+      options: generateOptions(w.en, wordsWithEmoji.map(x => x.en), 4),
+      type: 'choice',
+    }));
+  }
+
+  STATE.exercise = {
+    type, questions, current: 0,
+    answers: [], results: [], completed: false,
+  };
+  router.go('exercise-session');
+}
+
+function generateOptions(correct, pool, count) {
+  const others = pool.filter(w => w !== correct);
+  const shuffledOthers = others.sort(() => Math.random() - 0.5).slice(0, count - 1);
+  const options = [correct, ...shuffledOthers].sort(() => Math.random() - 0.5);
+  return options;
+}
+
+function renderExerciseSession() {
+  const ex = STATE.exercise;
+  const container = document.getElementById('exerciseContent');
+  if (!ex || ex.completed) {
+    renderExerciseResult();
+    return;
+  }
+  const q = ex.questions[ex.current];
+  if (!q) {
+    ex.completed = true;
+    renderExerciseResult();
+    return;
+  }
+  const total = ex.questions.length;
+  const cur = ex.current + 1;
+
+  let html = `<div class="exercise-area">
+    <div class="exercise-progress">
+      <span>第 ${cur}/${total} 题</span>
+      <div class="progress-bar"><div class="fill" style="width:${(cur/total)*100}%"></div></div>
+      <span>${ex.results.filter(r => r).length} ✓</span>
+    </div>`;
+
+  if (q.type === 'choice') {
+    // Show emoji prominently when available
+    const isPic = STATE.exercise.type === 'picture-match';
+    const hasEmoji = q.emoji && !isPic;
+    let promptHtml;
+    if (isPic) {
+      promptHtml = `<div style="font-size:5rem;line-height:1.4;">${q.prompt}</div>`;
+    } else if (hasEmoji) {
+      promptHtml = `<div style="font-size:3rem;line-height:1.4;margin-bottom:4px;">${q.emoji}</div><div>${q.prompt}</div>`;
+    } else {
+      promptHtml = q.prompt;
+    }
+    html += `<div class="exercise-prompt">${promptHtml}</div>
+      <div class="exercise-hint">${q.phonetic || ''}</div>
+      <div class="exercise-options" id="exOptions">
+        ${q.options.map((opt, i) =>
+          `<button data-idx="${i}" onclick="submitChoice(${i})" ${ex.answers[cur-1] !== undefined ? 'disabled' : ''}>${opt}</button>`
+        ).join('')}
+      </div>`;
+    if (ex.answers[cur-1] !== undefined) {
+      const isCorrect = ex.results[cur-1];
+      const correctAnswer = q.answer;
+      html += `<div style="text-align:center;font-weight:600;font-size:1.1rem;padding:8px 0;">
+        ${isCorrect ? '✅ 回答正确！' : `❌ 正确答案：${correctAnswer}`}
+      </div>`;
+    }
+  } else if (q.type === 'spell') {
+    html += `<div class="exercise-prompt">
+        <div>${q.prompt}</div>
+        <div class="prompt-en">${q.hint}</div>
+        <button class="speak-btn" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 20px;border-radius:20px;background:var(--primary-bg);color:var(--primary);font-size:0.95rem;" onclick="speak('${q.answer}')">
+          🔊 点击听发音
+        </button>
+      </div>
+      <div class="exercise-input-area">
+        <input type="text" id="spellInput" placeholder="输入单词..." autocomplete="off"
+          onkeydown="if(event.key==='Enter')submitSpell()"
+          ${ex.answers[cur-1] !== undefined ? 'disabled' : ''}>
+        <div class="input-feedback" id="spellFeedback"></div>
+      </div>`;
+  } else if (q.type === 'fill') {
+    const sceneIcon = q.sceneId ? (PHRASE_DATA.find(s => s.id === q.sceneId)?.icon || '') : '';
+    html += `<div class="exercise-prompt">
+        ${sceneIcon ? `<div style="font-size:3rem;line-height:1.4;">${sceneIcon}</div>` : ''}
+        <div>${q.prompt}</div>
+        <div class="prompt-en">${q.hint}</div>
+      </div>
+      <div class="exercise-input-area">
+        <input type="text" id="fillInput" placeholder="填写空缺的单词..." autocomplete="off"
+          onkeydown="if(event.key==='Enter')submitFill()"
+          ${ex.answers[cur-1] !== undefined ? 'disabled' : ''}>
+        <div class="input-feedback" id="fillFeedback"></div>
+      </div>`;
+  }
+
+  if (ex.answers[cur-1] !== undefined) {
+    if (cur < total) {
+      html += `<div class="exercise-controls"><button class="exercise-btn" onclick="nextQuestion()">下一题 →</button></div>`;
+    } else {
+      html += `<div class="exercise-controls"><button class="exercise-btn" onclick="finishExercise()">查看结果 📊</button></div>`;
+    }
+  } else {
+    if (q.type === 'choice') {
+      // no extra controls - click option to answer
+    } else if (q.type === 'spell') {
+      html += `<div class="exercise-controls">
+        <button class="exercise-btn" onclick="submitSpell()" id="submitSpellBtn">确认</button>
+      </div>`;
+    } else if (q.type === 'fill') {
+      html += `<div class="exercise-controls">
+        <button class="exercise-btn" onclick="submitFill()" id="submitFillBtn">确认</button>
+      </div>`;
+    }
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+
+  // 自动聚焦输入框
+  if (q.type === 'spell') {
+    const inp = document.getElementById('spellInput');
+    if (inp && !inp.disabled) setTimeout(() => inp.focus(), 100);
+  }
+  if (q.type === 'fill') {
+    const inp = document.getElementById('fillInput');
+    if (inp && !inp.disabled) setTimeout(() => inp.focus(), 100);
+  }
+
+  // 自动发音（拼写题）
+  if (q.type === 'spell' && ex.answers[cur-1] === undefined) {
+    setTimeout(() => speak(q.answer), 300);
+  }
+}
+
+function submitChoice(idx) {
+  const ex = STATE.exercise;
+  const cur = ex.current;
+  if (ex.answers[cur] !== undefined) return;
+  const q = ex.questions[cur];
+  const selected = q.options[idx];
+  const isCorrect = selected === q.answer;
+  ex.answers[cur] = selected;
+  ex.results[cur] = isCorrect;
+  if (isCorrect && q.answer) speak(q.answer);
+  renderExerciseSession();
+  // 标记按钮样式
+  const btns = document.querySelectorAll('#exOptions button');
+  if (btns.length) {
+    btns.forEach(b => b.disabled = true);
+    btns.forEach((b, i) => {
+      if (q.options[i] === q.answer) b.classList.add('correct');
+      if (i === idx && !isCorrect) b.classList.add('wrong');
+    });
+  }
+}
+
+function submitSpell() {
+  const ex = STATE.exercise;
+  const cur = ex.current;
+  if (ex.answers[cur] !== undefined) return;
+  const inp = document.getElementById('spellInput');
+  if (!inp) return;
+  const answer = inp.value.trim().toLowerCase();
+  if (!answer) { inp.focus(); return; }
+  const q = ex.questions[cur];
+  const isCorrect = answer === q.answer.toLowerCase();
+  ex.answers[cur] = answer;
+  ex.results[cur] = isCorrect;
+  if (isCorrect) speak(q.answer);
+  inp.disabled = true;
+  inp.classList.add(isCorrect ? 'correct' : 'wrong');
+  document.getElementById('spellFeedback').textContent = isCorrect
+    ? '✅ 拼写正确！' : `❌ 正确答案：${q.answer}`;
+  const btn = document.getElementById('submitSpellBtn');
+  if (btn) {
+    const total = ex.questions.length;
+    btn.textContent = cur + 1 < total ? '下一题 →' : '查看结果 📊';
+    btn.onclick = cur + 1 < total ? nextQuestion : finishExercise;
+  }
+}
+
+function submitFill() {
+  const ex = STATE.exercise;
+  const cur = ex.current;
+  if (ex.answers[cur] !== undefined) return;
+  const inp = document.getElementById('fillInput');
+  if (!inp) return;
+  const answer = inp.value.trim().toLowerCase();
+  if (!answer) { inp.focus(); return; }
+  const q = ex.questions[cur];
+  const isCorrect = answer === q.answer.toLowerCase();
+  ex.answers[cur] = answer;
+  ex.results[cur] = isCorrect;
+  inp.disabled = true;
+  inp.classList.add(isCorrect ? 'correct' : 'wrong');
+  document.getElementById('fillFeedback').textContent = isCorrect
+    ? '✅ 回答正确！' : `❌ 正确答案：${q.answer}（完整句子：${q.fullAnswer}）`;
+  // 替换按钮
+  const controls = document.querySelector('.exercise-controls');
+  if (controls) {
+    const total = ex.questions.length;
+    controls.innerHTML = `<button class="exercise-btn" onclick="${cur+1 < total ? 'nextQuestion()' : 'finishExercise()'}">${cur+1 < total ? '下一题 →' : '查看结果 📊'}</button>`;
+  }
+}
+
+function nextQuestion() {
+  STATE.exercise.current++;
+  renderExerciseSession();
+}
+
+function finishExercise() {
+  STATE.exercise.completed = true;
+  const ex = STATE.exercise;
+  const correct = ex.results.filter(r => r).length;
+  const total = ex.results.length;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+  // Award stars based on performance
+  if (pct >= 80) awardStars(3, '练习优秀');
+  else if (pct >= 50) awardStars(1, '练习完成');
+  renderExerciseResult();
+}
+
+function renderExerciseResult() {
+  const ex = STATE.exercise;
+  const container = document.getElementById('exerciseContent');
+  const total = ex.results.length;
+  const correct = ex.results.filter(r => r).length;
+  const wrong = total - correct;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+
+  let icon = '🎉', msg = '太棒了！';
+  if (pct < 40) { icon = '😅'; msg = '继续加油！'; }
+  else if (pct < 70) { icon = '💪'; msg = '不错，再接再厉！'; }
+  else if (pct < 90) { icon = '🌟'; msg = '做得很好！'; }
+
+  container.innerHTML = `<div class="exercise-area">
+    <div class="exercise-result">
+      <div class="result-icon">${icon}</div>
+      <div class="result-score">${pct}%</div>
+      <div class="result-detail">${msg}</div>
+      <div class="result-stats">
+        <div class="stat-item"><div class="num" style="color:var(--accent)">${correct}</div><div class="label">正确</div></div>
+        <div class="stat-item"><div class="num" style="color:var(--red)">${wrong}</div><div class="label">错误</div></div>
+        <div class="stat-item"><div class="num">${total}</div><div class="label">总题数</div></div>
+      </div>
+      <div class="exercise-controls">
+        <button class="exercise-btn" onclick="router.go('exercises')">返回练习列表</button>
+        <button class="exercise-btn exercise-btn-secondary" onclick="startExercise('${ex.type}')">再练一次</button>
+      </div>
+    </div>
+  </div>`;
+
+  // 保存练习记录
+  const r = initDailyStat(getRecord());
+  const today = new Date().toISOString().slice(0,10);
+  if (!r.dailyStats[today]) r.dailyStats[today] = { wordsReviewed: 0, exercisesDone: 0, correct: 0, total: 0 };
+  r.dailyStats[today].exercisesDone++;
+  r.dailyStats[today].correct += correct;
+  r.dailyStats[today].total += total;
+  r.exerciseHistory.push({ date: today, type: ex.type, correct, total, pct });
+  if (r.exerciseHistory.length > 200) r.exerciseHistory = r.exerciseHistory.slice(-200);
+  saveRecord(r);
+
+  // 彩蛋：满分撒花
+  if (pct === 100 && total >= 5) showConfetti();
+}
+
+function showConfetti() {
+  const colors = ['#6c5ce7','#00b894','#fdcb6e','#ff7675','#a29bfe','#55efc4','#fd79a8','#e17055'];
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.background = colors[i % colors.length];
+    piece.style.left = (Math.random() * 300 - 150) + 'px';
+    piece.style.top = (Math.random() * 60 - 30) + 'px';
+    piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    container.appendChild(piece);
+  }
+  document.body.appendChild(container);
+  setTimeout(() => container.remove(), 2000);
+}
+
+/* ============================================================
+   RENDER - 进度页面
+   ============================================================ */
+function renderProgress() {
+  const r = getRecord();
+  const container = document.getElementById('progressContent');
+
+  // 统计
+  const totalWords = WORD_DATA.reduce((s, c) => s + c.words.length, 0);
+  const totalStarred = Object.keys(r.starred).length;
+  const totalMastered = Object.keys(r.mastered).length;
+  const totalPhonics = PHONICS_DATA.reduce((s, c) => s + c.rules.length, 0);
+  const totalGrammar = GRAMMAR_DATA.reduce((s, c) => s + c.topics.length, 0);
+  const today = new Date().toISOString().slice(0,10);
+  const todayStat = r.dailyStats[today] || { wordsReviewed: 0, exercisesDone: 0, correct: 0, total: 0 };
+  const totalExercises = r.exerciseHistory.length;
+  const overallPct = totalWords ? Math.round(totalMastered / totalWords * 100) : 0;
+
+  // 各分类掌握情况
+  const catStats = WORD_DATA.map(cat => {
+    const mastered = cat.words.filter(w => r.mastered[cat.id + '|' + w.en]).length;
+    return { name: cat.name, icon: cat.icon, total: cat.words.length, mastered, pct: cat.words.length ? Math.round(mastered/cat.words.length*100) : 0 };
+  });
+
+  // 连续学习天数
+  let streak = 0;
+  const dates = Object.keys(r.dailyStats).sort().reverse();
+  const checkDate = new Date();
+  for (let i = 0; i < dates.length; i++) {
+    const d = new Date(dates[i]);
+    const diff = Math.round((checkDate - d) / 86400000);
+    if (diff === i) streak++;
+    else break;
+  }
+
+  let html = `<div class="stats-overview">
+    <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-number">${totalWords}</div><div class="stat-label">总单词数</div></div>
+    <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-number">${totalStarred}</div><div class="stat-label">已收藏</div></div>
+    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-number">${totalMastered}</div><div class="stat-label">已掌握</div></div>
+    <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-number">${overallPct}%</div><div class="stat-label">掌握进度</div></div>
+    <div class="stat-card"><div class="stat-icon">🔊</div><div class="stat-number">${totalPhonics}</div><div class="stat-label">拼读规则</div></div>
+    <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-number">${totalGrammar}</div><div class="stat-label">语法知识点</div></div>
+    <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-number">${streak}</div><div class="stat-label">连续学习(天)</div></div>
+    <div class="stat-card"><div class="stat-icon">✍️</div><div class="stat-number">${totalExercises}</div><div class="stat-label">总练习次数</div></div>
+  </div>`;
+
+  // 今日统计
+  html += `<div style="background:var(--surface);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px;">
+    <h3 style="font-size:1rem;margin-bottom:10px;">📅 今日学习</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+      <div><div style="font-size:1.2rem;font-weight:700;color:var(--primary)">${todayStat.wordsReviewed}</div><div style="font-size:0.75rem;color:var(--text-secondary)">复习单词</div></div>
+      <div><div style="font-size:1.2rem;font-weight:700;color:var(--primary)">${todayStat.exercisesDone}</div><div style="font-size:0.75rem;color:var(--text-secondary)">练习次数</div></div>
+      <div><div style="font-size:1.2rem;font-weight:700;color:var(--primary)">${todayStat.total > 0 ? Math.round(todayStat.correct/todayStat.total*100) + '%' : '-'}</div><div style="font-size:0.75rem;color:var(--text-secondary)">正确率</div></div>
+    </div>
+  </div>`;
+
+  // 各分类进度
+  html += `<div style="background:var(--surface);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px;">
+    <h3 style="font-size:1rem;margin-bottom:12px;">📊 分类进度</h3>`;
+  catStats.forEach(cat => {
+    html += `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px;">
+        <span>${cat.icon} ${cat.name}</span>
+        <span>${cat.mastered}/${cat.total} (${cat.pct}%)</span>
+      </div>
+      <div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden;">
+        <div style="height:100%;width:${cat.pct}%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:3px;transition:width 0.8s ease;"></div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  // 最近练习记录
+  const recent = r.exerciseHistory.slice(-10).reverse();
+  if (recent.length) {
+    html += `<div style="background:var(--surface);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);">
+      <h3 style="font-size:1rem;margin-bottom:12px;">📋 最近练习</h3>
+      <div style="font-size:0.85rem;">`;
+    recent.forEach(ex => {
+      const typeName = EXERCISE_TYPES.find(t => t.id === ex.type)?.title || ex.type;
+      const dateStr = ex.date.slice(5);
+      html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bg);">
+        <span>${dateStr} ${typeName}</span>
+        <span>${ex.correct}/${ex.total} (${ex.pct}%)</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // 重置按钮
+  html += `<div style="text-align:center;padding:20px 0;">
+    <button class="exercise-btn exercise-btn-secondary" onclick="if(confirm('确定要重置所有学习数据吗？此操作不可撤销。')){localStorage.removeItem('studyEnglish_record');alert('已重置所有学习数据！');router.go('progress');}" style="background:var(--red-bg);color:var(--red);">🗑️ 重置学习数据</button>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+/* ============================================================
+   ACTIONS - 收藏 / 掌握
+   ============================================================ */
+function toggleStar(key) {
+  const r = getRecord();
+  if (r.starred[key]) { delete r.starred[key]; }
+  else { r.starred[key] = true; }
+  saveRecord(r);
+  renderWordDetail();
+}
+
+function toggleMastered(key) {
+  const r = getRecord();
+  if (r.mastered[key]) { delete r.mastered[key]; saveRecord(r); renderWordDetail(); }
+  else {
+    r.mastered[key] = true;
+    saveRecord(r);
+    awardStars(1, '掌握新单词');
+    renderWordDetail();
+  }
+}
+
+/* ============================================================
+   THEME - 夜间模式
+   ============================================================ */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('studyEnglish_theme', theme);
+}
+
+/* ============================================================
+   INIT - 初始化
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // 主题
+  applyTheme(STATE.theme);
+  document.getElementById('themeToggle').addEventListener('click', function() {
+    STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(STATE.theme);
+  });
+
+  // 幼儿模式按钮状态
+  updateKidModeBtn();
+
+  // 默认渲染首页
+  renderHome();
+});
+</script>
+</body>
+</html>
